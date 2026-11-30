@@ -1,9 +1,14 @@
-{% if gcdsLandingItems %}
+{% set visibleLandingItems = [] %}
+{% for item in gcdsLandingItems or [] %}
+	{% if gcdsLandingIncludeTagged or not item.data.tags or item.data.tags.length === 0 %}
+		{% set visibleLandingItems = (visibleLandingItems.push(item), visibleLandingItems) %}
+	{% endif %}
+{% endfor %}
+{% if visibleLandingItems.length %}
 <section class="gcds-page-family-section" aria-labelledby="gcds-landing-heading">
 	<h2 id="gcds-landing-heading" class="gcds-sr-only">{% if locale === "en" %}Topics in this section{% else %}Sujets de cette section{% endif %}</h2>
 	<div class="gcds-link-grid">
-		{% for item in gcdsLandingItems %}
-		{% if not item.data.tags or item.data.tags.length === 0 %}
+		{% for item in visibleLandingItems %}
 		<section>
 			<h3>
 				<a{% if item.data.redirect %} rel="external"{% endif %}
@@ -24,7 +29,6 @@
 				{% endif %}
 			</p>
 		</section>
-		{% endif %}
 		{% endfor %}
 	</div>
 </section>
