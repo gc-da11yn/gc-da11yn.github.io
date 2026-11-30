@@ -19,15 +19,23 @@ Do the captions include:
 
 Are the captions:
 
-- Accurate?
+- Accurate:
   - Free from grammatical errors?
   - Free from punctuation errors?
-- Consistent (uniformity in style and presentation)?
-- Clear (A complete textual representation of the audio)?
+  - If the captions or transcript were automatically generated or drafted, play the video while reading the text and verify:
+    - Names, titles, organizations, and locations
+    - Numbers, dates, and measurements
+    - Sections where speakers overlap or audio is unclear
+  - Are all speakers correctly identified?
+  - Are meaningful sounds (for example, laughter, applause, alarms, or music cues) included when needed for understanding?
+- Consistent:
+  - Is the style and presentation consistent throughout the captions or transcript?
+- Clear:
+  - Does the text provide a complete and accurate representation of the audio content?
 - Readable:
-  - displayed with enough time to be read completely?
-  - synchronized and appear at approximately the same time as the audio is delivered?
-  - not obscured by, nor do they obscure the visual content?
-  - Have enough colour contrast (4.5 to 1 for small-scale text, 3:1 for large-scale text) between the video and the captions?
+  - Are captions displayed long enough to be read completely?
+  - Are captions synchronized and displayed at approximately the same time as the audio?
+  - Are captions positioned so they do not obscure important visual content and are not obscured by the video?
+  - Do captions maintain a contrast ratio of at least 4.5:1 for normal text, or 3:1 for large text, against their immediate background, including any background behind the captions?
 - Equal:
-  - the meaning and intention of the material is completely preserved?
+  - Is the meaning, intent, and context of the original audio fully preserved in the captions or transcript?
