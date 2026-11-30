@@ -56,22 +56,22 @@ body:has(gcds-header:defined) .gcds-skip-link {
   overflow-wrap: anywhere;
 }
 
-.gcds-page-content ul,
-.gcds-page-content ol {
+.gcds-page-content :where(ul),
+.gcds-page-content :where(ol) {
   margin-block: 1rem;
   padding-inline-start: 1.5rem;
 }
 
-.gcds-page-content ul {
+.gcds-page-content :where(ul) {
   list-style: disc outside;
 }
 
-.gcds-page-content ol {
+.gcds-page-content :where(ol) {
   list-style: decimal outside;
 }
 
-.gcds-page-content li > ul,
-.gcds-page-content li > ol {
+.gcds-page-content :where(li > ul),
+.gcds-page-content :where(li > ol) {
   margin-block: 0.5rem;
 }
 

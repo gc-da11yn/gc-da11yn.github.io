@@ -409,6 +409,28 @@ test("leaf pages visibly preserve prose list hierarchy", async ({ browser }) => 
   await context.close();
 });
 
+test("content list styles do not change page-family component lists", async ({ page }) => {
+  for (const route of ["/en/", "/fr/"]) {
+    await page.goto(route);
+    for (const list of await page.locator(".gcds-link-grid").all()) {
+      const appearance = await list.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          marker: style.listStyleType,
+          padding: parseFloat(style.paddingInlineStart)
+        };
+      });
+      expect(appearance.marker, route).toBe("none");
+      expect(appearance.padding, route).toBe(0);
+    }
+  }
+
+  await page.goto("/en/gcds-role-page-preview/");
+  const roleLabels = page.locator(".gcds-role-labels").first();
+  await expect(roleLabels).toHaveCSS("list-style-type", "none");
+  await expect(roleLabels).toHaveCSS("padding-left", "0px");
+});
+
 test("leaf pages reflow at 320px without obscuring focus", async ({ page }) => {
   for (const route of productionLeafRoutes) {
     for (const scenario of [
