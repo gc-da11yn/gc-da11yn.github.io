@@ -56,6 +56,37 @@ body:has(gcds-header:defined) .gcds-skip-link {
   overflow-wrap: anywhere;
 }
 
+.gcds-page-content ul,
+.gcds-page-content ol {
+  margin-block: 1rem;
+  padding-inline-start: 1.5rem;
+}
+
+.gcds-page-content ul {
+  list-style: disc outside;
+}
+
+.gcds-page-content ol {
+  list-style: decimal outside;
+}
+
+.gcds-page-content li > ul,
+.gcds-page-content li > ol {
+  margin-block: 0.5rem;
+}
+
+.gcds-page-content dl {
+  margin-block: 1rem;
+}
+
+.gcds-page-content dt {
+  font-weight: 700;
+}
+
+.gcds-page-content dd {
+  margin-inline-start: 1.5rem;
+}
+
 gcds-footer:not(:defined) {
   display: none;
 }

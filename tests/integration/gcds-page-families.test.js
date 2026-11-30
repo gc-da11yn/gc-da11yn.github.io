@@ -63,6 +63,93 @@ const productionLevelThreePairs = [
   ['procurement', 'approvisionnement']
 ];
 
+const productionLeafPages = [
+  {
+    locale: 'en',
+    route: 'audio-description-guidelines',
+    counterpart: '/fr/directives-pour-la-description-sonore/',
+    breadcrumbs: ['Digital Accessibility Toolkit', 'How-tos', 'Create web content'],
+    subject: 'How-tos;Create web content; ',
+    headings: ['H2', 'H2', 'H2'],
+    dl: 1,
+    ul: 17,
+    li: 55,
+    links: 15
+  },
+  {
+    locale: 'fr',
+    route: 'directives-pour-la-description-sonore',
+    counterpart: '/en/audio-description-guidelines/',
+    breadcrumbs: [
+      "Boîte à outils de l'accessibilité numérique",
+      'Comment faire',
+      'Créer du contenu Web'
+    ],
+    subject: 'Comment faire;Créer du contenu Web; ',
+    headings: ['H2', 'H2', 'H2'],
+    dl: 1,
+    ul: 18,
+    li: 57,
+    links: 15
+  },
+  {
+    locale: 'en',
+    route: 'captioning-checklist',
+    counterpart: '/fr/liste-de-controle-pour-le-sous-titrage/',
+    breadcrumbs: ['Digital Accessibility Toolkit', 'How-tos', 'Create web content'],
+    subject: 'How-tos;Create web content; ',
+    headings: [],
+    dl: 0,
+    ul: 5,
+    li: 16,
+    links: 0
+  },
+  {
+    locale: 'fr',
+    route: 'liste-de-controle-pour-le-sous-titrage',
+    counterpart: '/en/captioning-checklist/',
+    breadcrumbs: [
+      "Boîte à outils de l'accessibilité numérique",
+      'Comment faire',
+      'Créer du contenu Web'
+    ],
+    subject: 'Comment faire;Créer du contenu Web; ',
+    headings: [],
+    dl: 0,
+    ul: 5,
+    li: 16,
+    links: 0
+  },
+  {
+    locale: 'en',
+    route: 'recordings',
+    counterpart: '/fr/enregistrements/',
+    breadcrumbs: ['Digital Accessibility Toolkit', 'How-tos', 'Create web content'],
+    subject: 'How-tos;Create web content; ',
+    headings: ['H2', 'H2'],
+    dl: 0,
+    ul: 4,
+    li: 11,
+    links: 1
+  },
+  {
+    locale: 'fr',
+    route: 'enregistrements',
+    counterpart: '/en/recordings/',
+    breadcrumbs: [
+      "Boîte à outils de l'accessibilité numérique",
+      'Comment faire',
+      'Créer du contenu Web'
+    ],
+    subject: 'Comment faire;Créer du contenu Web; ',
+    headings: ['H2', 'H2'],
+    dl: 0,
+    ul: 4,
+    li: 11,
+    links: 1
+  }
+];
+
 const productionRoutes = {
   en: {
     'gcds-home-preview': '/en/',
@@ -264,6 +351,51 @@ describe('GCDS page families', () => {
           /wet-boew|jquery|fontawesome|wb-eqht|gc-drmt/
         );
       }
+    }
+  );
+
+  test.each(productionLeafPages)(
+    'renders real leaf page $locale/$route with preserved content and GCDS shell',
+    async (fixture) => {
+      const html = await readProductionLanding(
+        fixture.locale,
+        fixture.route
+      );
+      const document = new JSDOM(html).window.document;
+      const content = document.querySelector('.gcds-page-content');
+
+      expect(document.querySelectorAll('main')).toHaveLength(1);
+      expect(document.querySelectorAll('main h1')).toHaveLength(1);
+      expect(content).not.toBeNull();
+      expect(
+        [...content.querySelectorAll('h2, h3')].map((heading) => heading.tagName)
+      ).toEqual(fixture.headings);
+      expect(content.querySelectorAll('dl')).toHaveLength(fixture.dl);
+      expect(content.querySelectorAll('ul')).toHaveLength(fixture.ul);
+      expect(content.querySelectorAll('li')).toHaveLength(fixture.li);
+      expect(content.querySelectorAll('a')).toHaveLength(fixture.links);
+      expect(
+        [...document.querySelectorAll('gcds-breadcrumbs-item')]
+          .map((item) => item.textContent.trim())
+      ).toEqual(fixture.breadcrumbs);
+      expect(
+        document.querySelector('.gcds-breadcrumbs-fallback')
+          .querySelectorAll('a')
+      ).toHaveLength(fixture.breadcrumbs.length + 1);
+      expect(
+        document.querySelector('meta[name="dcterms.subject"]')
+          .getAttribute('content')
+      ).toBe(fixture.subject);
+      expect(
+        document.querySelector('[data-counterpart]').getAttribute('href')
+      ).toMatch(new RegExp(`${fixture.counterpart}$`));
+      expect(
+        document.querySelector(`link[hreflang="${fixture.locale === 'en' ? 'fr' : 'en'}"]`)
+          .getAttribute('href')
+      ).toMatch(new RegExp(`${fixture.counterpart}index\\.html$`));
+      expect(html).not.toMatch(
+        /wet-boew|jquery|fontawesome|wb-eqht|gc-drmt/
+      );
     }
   );
 

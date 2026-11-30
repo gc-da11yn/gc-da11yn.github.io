@@ -298,6 +298,45 @@ The shell remains readable without horizontal scrolling at narrow widths and hig
 
 Remove the two overrides if a GCDS container or grid update prevents grid-item min-content overflow with equivalent narrow-layout behavior.
 
+## Migrated page-content list presentation
+
+### Status
+
+Active
+
+### Related issue
+
+[Migrate remaining inline content dependencies #825](https://github.com/gc-da11yn/gc-da11yn.github.io/issues/825)
+
+### Files
+
+- `src/_scss/gcds-foundation.scss`
+- `tests/playwright/gcds-page-families.spec.js`
+
+### GCDS option checked
+
+Migrated prose retains semantic native `<ul>`, `<ol>`, `<li>`, `<dl>`, `<dt>`, and `<dd>` elements. GCDS CSS Shortcuts do not replace the browser list reset or restore the expected relationships for Markdown-generated content.
+
+### Why it is needed
+
+The GCDS CSS reset removes list markers, default indentation, and spacing. Without a site-owned content override, native Markdown lists visually appear as unrelated paragraphs, and nested-list hierarchy is not distinguishable.
+
+### What changed
+
+The stylesheet restores disc markers and indentation for unordered lists, decimal markers for ordered lists, nested-list spacing, and definition-list spacing only inside `.gcds-page-content`. Navigation, breadcrumb, footer, role, Office, and page-family lists keep their intentional presentation rules.
+
+### Accessibility impact
+
+- Native list and definition-list markup remains unchanged.
+- Visible markers and indentation communicate nested relationships.
+- Content lists remain readable when JavaScript is disabled or a GCDS component fails to register.
+- Playwright coverage verifies markers, outside marker positioning, indentation, native list-item roles, no-JavaScript behavior, failed-upgrade behavior, and reflow at 320 CSS pixels, 200%, and 400%.
+- The scoped selector does not change shell navigation list presentation.
+
+### Removal condition
+
+Remove or reduce these rules if GCDS provides a documented global content-list default or a supported content wrapper that restores native list presentation without affecting navigation and fallback lists.
+
 ## Notice fallback visibility and presentation
 
 ### Status

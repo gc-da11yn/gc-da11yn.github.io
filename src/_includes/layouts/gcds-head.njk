@@ -23,6 +23,7 @@
   <meta name="dcterms.language" content="{{ locale }}">
   <meta name="dcterms.created" content="{{ settings.dateCreated }}">
   <meta name="dcterms.modified" content="{{ page.date | postDate }}">
+  <meta name="dcterms.subject" content="{% if subject %}{{ tagList.subjects[locale][subject] }};{% endif %}{% for item in tags %}{{ tagList.tags[locale][item] }}; {% endfor %}">
 
   {% if settings.env == "dev" %}
   <meta name="robots" content="noindex, nofollow">

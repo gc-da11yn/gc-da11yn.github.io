@@ -61,6 +61,15 @@ const productionLevelThreeRoutes = [
   "/fr/approvisionnement/"
 ];
 
+const productionLeafRoutes = [
+  "/en/audio-description-guidelines/",
+  "/fr/directives-pour-la-description-sonore/",
+  "/en/captioning-checklist/",
+  "/fr/liste-de-controle-pour-le-sous-titrage/",
+  "/en/recordings/",
+  "/fr/enregistrements/"
+];
+
 const realProductionRoutes = [
   "/en/",
   "/fr/",
@@ -286,6 +295,190 @@ test("real production pages keep keyboard order and visible focus", async ({ bro
     expect(["A", "GCDS-HEADER", "GCDS-SIDE-NAV", "GCDS-FOOTER", "BUTTON"])
       .toContain(active);
   }
+});
+
+for (const state of [
+  { name: "with JavaScript", javaScriptEnabled: true },
+  { name: "without JavaScript", javaScriptEnabled: false },
+  { name: "after failed GCDS upgrade", javaScriptEnabled: true, failUpgrade: true }
+]) {
+  test(`leaf pages preserve native content and fallback navigation ${state.name}`, async ({ browser }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled: state.javaScriptEnabled
+    });
+    const page = await context.newPage();
+    if (state.failUpgrade) {
+      await page.route("**/gcds/gcds.esm.js", (route) => route.abort());
+    }
+
+    for (const route of productionLeafRoutes) {
+      await page.goto(route);
+      await expect(page.locator("main")).toHaveCount(1);
+      await expect(page.locator("main h1")).toHaveCount(1);
+      await expect(page.locator(".gcds-page-content")).toBeVisible();
+      await expect(page.locator("[data-counterpart]")).toHaveCount(1);
+      await expect(page.locator('link[href*="wet-boew"]')).toHaveCount(0);
+      await expect(page.locator('script[src*="jquery"]')).toHaveCount(0);
+      await expect(page.locator('link[href*="fontawesome"]')).toHaveCount(0);
+      if (!state.javaScriptEnabled || state.failUpgrade) {
+        await expect(page.locator(".gcds-breadcrumbs-fallback")).toBeVisible();
+        await expect(
+          page.locator(".gcds-breadcrumbs-fallback a")
+        ).toHaveCount(4);
+      }
+    }
+    await context.close();
+  });
+}
+
+test("leaf pages preserve native structures and bilingual counterpart links", async ({ page }) => {
+  const structures = {
+    "/en/audio-description-guidelines/": { h2: 3, dl: 1, links: 15 },
+    "/fr/directives-pour-la-description-sonore/": { h2: 3, dl: 1, links: 15 },
+    "/en/captioning-checklist/": { h2: 0, dl: 0, links: 0 },
+    "/fr/liste-de-controle-pour-le-sous-titrage/": { h2: 0, dl: 0, links: 0 },
+    "/en/recordings/": { h2: 2, dl: 0, links: 1 },
+    "/fr/enregistrements/": { h2: 2, dl: 0, links: 1 }
+  };
+
+  for (const [route, expected] of Object.entries(structures)) {
+    await page.goto(route);
+    const content = page.locator(".gcds-page-content");
+    await expect(content.locator("h2")).toHaveCount(expected.h2);
+    await expect(content.locator("dl")).toHaveCount(expected.dl);
+    await expect(content.locator("a")).toHaveCount(expected.links);
+    for (const heading of await content.locator("h2, h3").all()) {
+      await expect(heading).toHaveAccessibleName(/\S/);
+    }
+    for (const link of await content.locator("a").all()) {
+      await expect(link).toHaveAccessibleName(/\S/);
+      await expect(link).toHaveAttribute("href", /\S/);
+    }
+  }
+});
+
+test("leaf pages visibly preserve prose list hierarchy", async ({ browser }) => {
+  for (const state of [
+    { name: "enhanced", javaScriptEnabled: true },
+    { name: "without JavaScript", javaScriptEnabled: false },
+    { name: "after failed upgrade", javaScriptEnabled: true, failUpgrade: true }
+  ]) {
+    const context = await browser.newContext({
+      javaScriptEnabled: state.javaScriptEnabled
+    });
+    const page = await context.newPage();
+    if (state.failUpgrade) {
+      await page.route("**/gcds/gcds.esm.js", (route) => route.abort());
+    }
+
+    for (const route of ["/en/recordings/", "/fr/enregistrements/"]) {
+      await page.goto(route);
+      const topLevelList = page.locator(".gcds-page-content > ul").first();
+      const nestedList = topLevelList.locator("li > ul").first();
+      await expect(topLevelList).toBeVisible();
+      await expect(nestedList).toBeVisible();
+      await expect(nestedList.getByRole("listitem").first()).toBeVisible();
+
+      for (const list of [topLevelList, nestedList]) {
+        const appearance = await list.evaluate((element) => {
+          const style = getComputedStyle(element);
+          return {
+            marker: style.listStyleType,
+            position: style.listStylePosition,
+            indentation: parseFloat(style.paddingInlineStart)
+          };
+        });
+        expect(appearance.marker, `${route} ${state.name}`).toBe("disc");
+        expect(appearance.position, `${route} ${state.name}`).toBe("outside");
+        expect(appearance.indentation, `${route} ${state.name}`).toBeGreaterThan(0);
+      }
+    }
+    await context.close();
+  }
+
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/en/audio-description-guidelines/");
+  for (const selector of [
+    ".gcds-site-nav-fallback ul",
+    ".gcds-breadcrumbs-fallback ol",
+    ".gcds-footer-fallback ul"
+  ]) {
+    await expect(page.locator(selector).first()).toHaveCSS("list-style-type", "none");
+  }
+  await context.close();
+});
+
+test("leaf pages reflow at 320px without obscuring focus", async ({ page }) => {
+  for (const route of productionLeafRoutes) {
+    for (const scenario of [
+      { label: "320px", width: 320, fontSize: "16px" },
+      { label: "200% equivalent", width: 640, fontSize: "32px" },
+      { label: "400% equivalent", width: 320, fontSize: "16px" }
+    ]) {
+      await page.setViewportSize({ width: scenario.width, height: 900 });
+      await page.goto(route);
+      await page.locator("html").evaluate((element, fontSize) => {
+        element.style.fontSize = fontSize;
+      }, scenario.fontSize);
+      await page.addStyleTag({
+        content: `
+          p, a, h1, h2, h3, li, dt, dd {
+            line-height: 1.5 !important;
+            letter-spacing: 0.12em !important;
+            word-spacing: 0.16em !important;
+          }
+        `
+      });
+      const layout = await page.locator("body").evaluate((body) => ({
+        overflow: body.scrollWidth > document.documentElement.clientWidth,
+        clipped: [...body.querySelectorAll("main a, main dt, main dd, main li")]
+          .some((element) =>
+            element.scrollWidth > element.clientWidth ||
+            element.scrollHeight > element.clientHeight
+          )
+      }));
+      expect(layout.overflow, `${route} at ${scenario.label}`).toBe(false);
+      expect(layout.clipped, `${route} at ${scenario.label}`).toBe(false);
+      await expect(page.locator(".gcds-page-content")).toBeVisible();
+      const contentList = page.locator(".gcds-page-content ul").first();
+      if (await contentList.count()) {
+        await expect(contentList).toHaveCSS("list-style-type", "disc");
+        const indentation = await contentList.evaluate((element) =>
+          parseFloat(getComputedStyle(element).paddingInlineStart)
+        );
+        expect(indentation, `${route} at ${scenario.label}`).toBeGreaterThan(0);
+      }
+
+      const firstLink = page.locator("main a").first();
+      if (await firstLink.count()) {
+        await firstLink.focus();
+        await expect(firstLink).toBeFocused();
+        const outline = await firstLink.evaluate((element) =>
+          getComputedStyle(element).outlineStyle
+        );
+        expect(outline).not.toBe("none");
+      }
+    }
+  }
+});
+
+test("leaf pages keep skip-link and counterpart keyboard access", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const route of productionLeafRoutes) {
+    await page.goto(route);
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".gcds-skip-link")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#main-content")).toBeFocused();
+
+    const counterpart = page.locator("[data-counterpart]");
+    await counterpart.focus();
+    await expect(counterpart).toBeFocused();
+    await expect(counterpart).toHaveAttribute("href", /\S/);
+  }
+  await context.close();
 });
 
 test("real production pages survive text enlargement and text spacing", async ({ page }) => {
