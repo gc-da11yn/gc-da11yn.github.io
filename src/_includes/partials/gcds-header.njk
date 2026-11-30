@@ -10,7 +10,7 @@
 
 <gcds-header
     lang="{{ locale }}"
-    {% if needsTranslation != true %}lang-href="{{ languageLinkUrl }}"{% endif %}
+    {% if needsTranslation != true and toggle %}lang-href="{{ languageLinkUrl }}"{% endif %}
     skip-to-href="#main-content"
     role="banner"
   >
