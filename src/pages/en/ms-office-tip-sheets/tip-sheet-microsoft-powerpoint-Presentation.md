@@ -3,10 +3,10 @@ title: Tip sheet for Microsoft PowerPoint Presentation
 description: Easily reference accessible best practices for PowerPoint creation.
 toggle: Feuille de conseils pour la présentation Microsoft PowerPoint
 ---
-# Create accessible presentations in PowerPoint
+## Create accessible presentations in PowerPoint
 Version 1.3 | March 2024
 
-## Slide Master
+### Slide Master
 As much as possible, format your slides using the **Slide Master** tab. To open this tab, select:
 1.	**View tab**
 2.	**Master Views** group (if necessary)
@@ -16,7 +16,7 @@ When existing slide layouts do not meet your needs, add a new layout. Select the
 
 **Avoid** adding content from the **Insert** tab.
 
-## Pasting text
+### Pasting text
 When pasting content from another source:
 1.	place cursor in desired location
 2.	press <kbd>Shift</kbd> + <kbd>F10</kbd> (or right-click)
@@ -33,22 +33,22 @@ To add a placeholder from the **Slide Master** tab, select:
 
 **Warning**: Every slide layout must include a Title placeholder and content placeholder. Do not use the slide number placeholders. To add slide numbers, select **Slide Master** tab, then a **Slide layout**. Select Insert tab > **Text** Box. Type "Slide ". Select **Insert** tab > **Text** group > **Slide Number**. Type "of" and then the total number of slides. Copy this text box to the slide layouts in your presentation. It's best to add the slide numbers after finalizing your presentation.
 
-## Slide titles
+### Slide titles
 Every slide must have a **unique** slide title. If content continues onto the next slide, add “(1 of 2)” to the end of the title.
 
-## Fonts and sizing
+### Fonts and sizing
 Use **sans serif** fonts (such as **Arial**) instead of serif fonts (such as **Times New Roman**). Title font size of 24 pt or greater and body font size of 18 pt or greater.
 
-## Formatting text
+### Formatting text
 **Use left alignment** for your text content. Avoid using justified text.
 
 To increase spacing between lines of text use the **Paragraph** dialogue box’s **Before**, **After** and **Line Spacing fields**. **Do not** press the **Enter** key to add extra spacing.
 
-## Links
+### Links
 **Always** use meaningful link text so your reader knows where the link takes them like “<u>Shared Services Canada</u>”; instead of “Click here”.
 Printed PowerPoint presentations must also display the URL.
 
-## Images
+### Images
 All images require descriptive alternative text (Alt Text). It must convey the meaning of the image. If an image is decorative, type “Decorative”.
 
 To access the **Alt Text** panel:
@@ -63,7 +63,7 @@ Complex images (like graphs and charts) require an alternative text and a long d
 - SmartArt;
 - grouped objects.
 
-## Tables
+### Tables
 -	Use tables for data only.
 -	Define all tables. Select **Table Design** tab > **Table Style Options** group (if necessary) > **Check** all relevant options. **Header Row** is mandatory.
 
@@ -75,7 +75,7 @@ Complex images (like graphs and charts) require an alternative text and a long d
 -	empty cells
 -	non-text objects into cells.
 
-## Media
+### Media
 For **audio** content:
 1.	transcriptions are mandatory
 2.	subtitles are optional
@@ -88,7 +88,7 @@ For **video** content:
 
 **Avoid** using interactive elements, animations and other visual effects.
 
-## Colour and contrast
+### Colour and contrast
 When adding colours to a presentation, stick to the **Automatic** colour and **Theme Accent** colours. Users can easily reduce barriers by applying custom colours that meet their needs (using **Design** tab > **Variants** group).
 
 Make sure there is sufficient contrast between the text and the background.
@@ -98,12 +98,12 @@ Information must be conveyed using more than colour alone. For example, add a bo
 -	background images
 -	placing text on top of an image.
 
-## Reading order
+### Reading order
 Reading order is the natural order your eyes would follow when looking at a slide. Make sure the reading order of each slide is correct by clicking just outside the slide, then using the **Tab** key to cycle through the content. This shows what the current order your content is in.
 
 Correct reading order issues in the **Reading Order** pane or in the **Selection** pane (for Office versions older than 365).
 
-## Languages
+### Languages
 Specify the proofing language for each slide. Select:
 1.	all slide objects (press <kbd>Ctrl</kbd> + <kbd>A</kbd>)
 2.	**Review** tab
@@ -113,7 +113,7 @@ Specify the proofing language for each slide. Select:
 
 Avoid creating bilingual documents, as this reduces their accessibility.
 
-## Accessibility check
+### Accessibility check
 To run the accessibility checker, select:
 1.	**Review** tab
 2.	**Accessibility** group
@@ -122,10 +122,10 @@ To run the accessibility checker, select:
 
 The accessibility checker is a great start, but it won’t catch every single issue.
 
-## Presenting
+### Presenting
 When presenting, describe any important visual elements shown on each slide.
 
-## PowerPoint to PDF
+### PowerPoint to PDF
 **Note**: Most PDF files are not accessible. When possible, share the PowerPoint presentation. If you must create a PDF version of your presentation:
 1.	Press <kbd>Alt</kbd>, <kbd>F</kbd>, <kbd>E</kbd>, <kbd>A</kbd> or select **File** tab > **Export** menu > **Create PDF/XPS Document** submenu > **Create PDF/XPS**.
 2.	In the **Publish as PDF or XPS** dialogue box, select **Options** button.
