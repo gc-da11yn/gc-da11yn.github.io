@@ -503,12 +503,18 @@ describe('Eleventy Build Validation', () => {
         expect(htmlContent).not.toMatch(/wet-boew|jquery|fontawesome/i);
         expect(htmlContent).toContain('/gcds/gcds.esm.js');
         expect(htmlContent).toContain('/css/gcds-css-shortcuts.min.css');
+        expect(htmlContent).toContain(
+          `<link rel="alternate" hreflang="${locale === 'en' ? 'fr' : 'en'}" href="/${locale === 'en' ? 'fr' : 'en'}/index.html">`
+        );
         expect(document.querySelectorAll('main')).toHaveLength(1);
         expect(document.querySelectorAll('main h1')).toHaveLength(1);
         expect(document.querySelectorAll('.gcds-page-family-section').length)
           .toBeGreaterThan(2);
         expect(document.querySelectorAll('.gcds-link-grid').length)
           .toBeGreaterThan(2);
+        expect(document.querySelector(
+          locale === 'en' ? '#updates' : '#actualites'
+        )).not.toBeNull();
       }
     });
   });
