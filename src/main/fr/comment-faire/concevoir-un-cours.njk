@@ -1,30 +1,14 @@
 ---
 title: Concevoir un cours
 description: Découvrez les rôles et les processus impliqués dans la conception et le développement d'un cours accessible.
+layout: layouts/gcds-base.njk
 toggle: design-a-course
 subject:
   - howTos
 ---
 
-{% if collections.designCourse === undefined %}
-
-	{% include "partials/alert-landingpages.njk" %}
-
-{% else %}
-
-<div class="row wb-eqht mrgn-tp-lg gc-drmt">
-	{% for item in collections.designCourse | sort(false, false, 'data.title') | localeMatch(locale) %}
-	<div class="col-md-6">
-		<h2><a{% if item.data.redirect %} rel="external"{% endif %} href="{% if item.data.redirect %}{{ item.data.redirect }}{% else %}{{ pathPrefix }}{{ item.url }} {% endif %}"{% if item.data.oneLanguage %} hreflang="{{ landingPage[locale].otherLang }}"{% endif %}>{% if item.data.internal === true %}<span class="fas fa-external-link-square-alt mrgn-lft-sm mrgn-rght-sm" aria-hidden="true"></span><span class="wb-inv"> {{ alerts[locale].hiddenTextLink }}</span>{% endif %}{{ item.data.title | safe }}{% if item.data.oneLanguage %}<small> {{ landingPage[locale].otherLangOnly }}</small>{% endif %}</a></h2>
-		<p>
-			{% if item.data.description %}
-			{{ item.data.description | safe }}
-			{% else %}
-			{{ landingPage[locale].descriptionNoneText }}
-			{% endif %}
-		</p>
-	</div>
-	{% endfor %}
-</div>
-
+{% set gcdsLandingIncludeTagged = true %}
+{% if collections.designCourse !== undefined %}
+	{% set gcdsLandingItems = collections.designCourse | sort(false, false, 'data.title') | localeMatch(locale) %}
 {% endif %}
+{% include "partials/gcds-landing-links.njk" %}

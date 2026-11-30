@@ -1,14 +1,66 @@
 // cspell:ignore drmt eqht fontawesome srvinfo
 
+// cspell:ignore daccessibilite laccessibilite
+
 const fs = require('fs').promises;
 const path = require('path');
 const { execSync } = require('child_process');
 const { JSDOM } = require('jsdom');
+const nunjucks = require('nunjucks');
 
 const routes = [
   'gcds-home-preview',
   'gcds-landing-page-preview',
   'gcds-role-page-preview'
+];
+
+const productionLandingRoutes = {
+  en: [
+    '/en/accessibility-fundamentals/',
+    '/en/how-tos/',
+    '/en/resources-and-tools/',
+    '/en/digital-accessibility-in-the-government-of-canada/',
+    '/en/about-us/'
+  ],
+  fr: [
+    '/fr/principes-de-base-de-laccessibilite/',
+    '/fr/comment-faire/',
+    '/fr/ressources-et-outils/',
+    '/fr/accessibilite-numerique-au-gouvernement-du-canada/',
+    '/fr/a-propos-de-nous/'
+  ]
+};
+
+const productionLandingPairs = [
+  [
+    'accessibility-fundamentals',
+    'principes-de-base-de-laccessibilite'
+  ],
+  ['how-tos', 'comment-faire'],
+  ['resources-and-tools', 'ressources-et-outils'],
+  [
+    'digital-accessibility-in-the-government-of-canada',
+    'accessibilite-numerique-au-gouvernement-du-canada'
+  ],
+  ['about-us', 'a-propos-de-nous']
+];
+
+const productionLevelThreePairs = [
+  [
+    'global-accessibility-standards',
+    'normes-daccessibilite-mondiales'
+  ],
+  [
+    'most-common-types-of-disability',
+    'types-de-handicap-les-plus-courants'
+  ],
+  ['accessible-virtual-events', 'evenements-virtuels-accessibles'],
+  ['create-forms', 'creer-un-formulaire'],
+  ['create-web-content', 'creer-du-contenu-web'],
+  ['design-a-course', 'concevoir-un-cours'],
+  ['test-your-products', 'testez-vos-produits'],
+  ['accessibility-standards', 'normes-daccessibilite'],
+  ['procurement', 'approvisionnement']
 ];
 
 const productionRoutes = {
@@ -141,4 +193,112 @@ describe('GCDS page families', () => {
     expect(htmlContent).toContain('href="/toolkit/en/contact-us/"');
     expect(htmlContent).toContain('href="/toolkit/en/"');
   });
+
+  test.each(['en', 'fr'])(
+    'renders real %s second-level pages with GCDS landing content',
+    async (locale) => {
+      for (const route of productionLandingRoutes[locale]) {
+        const htmlContent = await fs.readFile(
+          path.join('_site', route, 'index.html'),
+          'utf8'
+        );
+        const document = new JSDOM(htmlContent).window.document;
+        expect(document.querySelectorAll('main')).toHaveLength(1);
+        expect(document.querySelectorAll('main h1')).toHaveLength(1);
+        expect(document.querySelectorAll('.gcds-link-grid > section').length)
+          .toBeGreaterThan(0);
+        expect(htmlContent).not.toMatch(
+          /wet-boew|jquery|fontawesome|wb-eqht|gc-drmt/
+        );
+      }
+    }
+  );
+
+  test('keeps real English and French landing structures in parity', async () => {
+    for (const [enRoute, frRoute] of [
+      ...productionLandingPairs,
+      ...productionLevelThreePairs
+    ]) {
+      const pages = await Promise.all([
+        readProductionLanding('en', enRoute),
+        readProductionLanding('fr', frRoute)
+      ]);
+      const structures = pages.map((html) => {
+        const document = new JSDOM(html).window.document;
+        return {
+          headings: [...document.querySelectorAll('main h1, main h2, main h3')]
+            .map((heading) => heading.tagName),
+          links: [...document.querySelectorAll('.gcds-link-grid a')]
+            .map((link) => link.getAttribute('href')),
+          descriptions: [...document.querySelectorAll('.gcds-link-grid section > p')]
+            .map((paragraph) => paragraph.textContent.trim()),
+          counterpart: document.querySelector('[data-counterpart]')
+            ?.getAttribute('href')
+        };
+      });
+
+      expect(structures[0].headings).toEqual(structures[1].headings);
+      expect(structures[0].links).toHaveLength(structures[1].links.length);
+      expect(structures[0].descriptions).toHaveLength(
+        structures[1].descriptions.length
+      );
+      expect(structures[0].descriptions.map(Boolean).sort()).toEqual(
+        structures[1].descriptions.map(Boolean).sort()
+      );
+      expect(structures[0].counterpart.endsWith(`/fr/${frRoute}/`)).toBe(true);
+      expect(structures[1].counterpart.endsWith(`/en/${enRoute}/`)).toBe(true);
+    }
+  });
+
+  test.each(productionLevelThreePairs)(
+    'renders real level-three %s and %s with GCDS content',
+    async (enRoute, frRoute) => {
+      for (const [locale, route] of [['en', enRoute], ['fr', frRoute]]) {
+        const html = await readProductionLanding(locale, route);
+        const document = new JSDOM(html).window.document;
+        expect(document.querySelectorAll('main')).toHaveLength(1);
+        expect(document.querySelectorAll('main h1')).toHaveLength(1);
+        expect(document.querySelectorAll('.gcds-link-grid > section').length)
+          .toBeGreaterThan(0);
+        expect(html).not.toMatch(
+          /wet-boew|jquery|fontawesome|wb-eqht|gc-drmt/
+        );
+      }
+    }
+  );
+
+  test('renders the localized fallback for missing and filtered landing lists', async () => {
+    const environment = nunjucks.configure('src/_includes');
+    const cases = [
+      undefined,
+      [],
+      [{
+        data: { tags: ['hidden'] }
+      }]
+    ];
+    for (const locale of ['en', 'fr']) {
+      for (const items of cases) {
+        const html = environment.render(
+          'partials/gcds-landing-links.njk',
+          {
+            locale,
+            gcdsLandingItems: items,
+            pathPrefix: ''
+          }
+        );
+        const document = new JSDOM(html).window.document;
+        expect(document.querySelector('.gcds-link-grid')).toBeNull();
+        expect(document.querySelector('a').textContent.trim()).toMatch(
+          locale === 'en' ? /contact page/ : /page de contact/
+        );
+      }
+    }
+  });
+
+  async function readProductionLanding(locale, route) {
+    return fs.readFile(
+      path.join('_site', locale, route, 'index.html'),
+      'utf8'
+    );
+  }
 });

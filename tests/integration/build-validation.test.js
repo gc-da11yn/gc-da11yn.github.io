@@ -496,13 +496,19 @@ describe('Eleventy Build Validation', () => {
       }
     );
 
-    test('keeps normal home pages on the WET layout', async () => {
+    test('uses the GCDS layout for normal home pages', async () => {
       for (const locale of ['en', 'fr']) {
         const htmlContent = await fs.readFile(path.join('_site', locale, 'index.html'), 'utf8');
-        expect(htmlContent).toContain('wet-boew/css/theme.min.css');
-        expect(htmlContent).toContain('wet-boew/js/wet-boew.min.js');
-        expect(htmlContent).not.toContain('/gcds/gcds.esm.js');
-        expect(htmlContent).not.toContain('/css/gcds-css-shortcuts.min.css');
+        const document = new JSDOM(htmlContent).window.document;
+        expect(htmlContent).not.toMatch(/wet-boew|jquery|fontawesome/i);
+        expect(htmlContent).toContain('/gcds/gcds.esm.js');
+        expect(htmlContent).toContain('/css/gcds-css-shortcuts.min.css');
+        expect(document.querySelectorAll('main')).toHaveLength(1);
+        expect(document.querySelectorAll('main h1')).toHaveLength(1);
+        expect(document.querySelectorAll('.gcds-page-family-section').length)
+          .toBeGreaterThan(2);
+        expect(document.querySelectorAll('.gcds-link-grid').length)
+          .toBeGreaterThan(2);
       }
     });
   });
@@ -528,7 +534,8 @@ describe('Eleventy Build Validation', () => {
 
     test('CSS is properly linked', async () => {
       const htmlContent = await fs.readFile('_site/en/index.html', 'utf8');
-      expect(htmlContent).toContain('da11yn.css');
+      expect(htmlContent).toContain('gcds-foundation.css');
+      expect(htmlContent).toContain('gcds-css-shortcuts.min.css');
     });
 
     test.each([

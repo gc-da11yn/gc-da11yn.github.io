@@ -1,3 +1,5 @@
+// cspell:ignore daccessibilite laccessibilite
+
 const { test, expect } = require("@playwright/test");
 
 const fixtures = [
@@ -23,6 +25,47 @@ const fixtures = [
     collectionHeading: "Découvrez votre boîte à outils",
     skip: "Passer au contenu principal"
   }
+];
+
+const productionLandingRoutes = [
+  "/en/accessibility-fundamentals/",
+  "/fr/principes-de-base-de-laccessibilite/",
+  "/en/how-tos/",
+  "/fr/comment-faire/",
+  "/en/resources-and-tools/",
+  "/fr/ressources-et-outils/",
+  "/en/digital-accessibility-in-the-government-of-canada/",
+  "/fr/accessibilite-numerique-au-gouvernement-du-canada/",
+  "/en/about-us/",
+  "/fr/a-propos-de-nous/"
+];
+
+const productionLevelThreeRoutes = [
+  "/en/global-accessibility-standards/",
+  "/fr/normes-daccessibilite-mondiales/",
+  "/en/most-common-types-of-disability/",
+  "/fr/types-de-handicap-les-plus-courants/",
+  "/en/accessible-virtual-events/",
+  "/fr/evenements-virtuels-accessibles/",
+  "/en/create-forms/",
+  "/fr/creer-un-formulaire/",
+  "/en/create-web-content/",
+  "/fr/creer-du-contenu-web/",
+  "/en/design-a-course/",
+  "/fr/concevoir-un-cours/",
+  "/en/test-your-products/",
+  "/fr/testez-vos-produits/",
+  "/en/accessibility-standards/",
+  "/fr/normes-daccessibilite/",
+  "/en/procurement/",
+  "/fr/approvisionnement/"
+];
+
+const realProductionRoutes = [
+  "/en/",
+  "/fr/",
+  ...productionLandingRoutes,
+  ...productionLevelThreeRoutes
 ];
 
 for (const fixture of fixtures) {
@@ -79,7 +122,14 @@ for (const fixture of fixtures) {
         await page.route("**/gcds/gcds.esm.js", (route) => route.abort());
       }
 
-      for (const route of Object.values(fixture.routes)) {
+      for (const route of [
+        ...Object.values(fixture.routes),
+        `/${fixture.locale}/`,
+        ...[
+          ...productionLandingRoutes,
+          ...productionLevelThreeRoutes
+        ].filter((item) => item.startsWith(`/${fixture.locale}/`))
+      ]) {
         await page.goto(route);
         await expect(page.locator(".gcds-link-grid").first()).toBeVisible();
         await expect(page.locator("main .gcds-link-grid a").first()).toBeVisible();
@@ -94,7 +144,11 @@ for (const fixture of fixtures) {
 
 test("page families reflow at 320px and 200% and 400% zoom", async ({ page }) => {
   for (const fixture of fixtures) {
-    for (const route of Object.values(fixture.routes)) {
+    for (const route of [
+      ...Object.values(fixture.routes),
+      `/${fixture.locale}/`,
+      ...productionLandingRoutes.filter((item) => item.startsWith(`/${fixture.locale}/`))
+    ]) {
       await page.goto(route);
       for (const state of [
         { label: "320px", width: 320 },
@@ -128,6 +182,25 @@ test("page families reflow at 320px and 200% and 400% zoom", async ({ page }) =>
   }
 });
 
+test("real second-level pages preserve GCDS links and bilingual parity", async ({ page }) => {
+  for (const route of [
+    ...productionLandingRoutes,
+    ...productionLevelThreeRoutes
+  ]) {
+    await page.goto(route);
+    await expect(page.locator("main h1")).toHaveCount(1);
+    const links = page.locator(".gcds-link-grid a");
+    expect(await links.count()).toBeGreaterThan(0);
+    for (const link of await links.all()) {
+      await expect(link).toHaveAccessibleName(/\S/);
+      await expect(link).toHaveAttribute("href", /\S/);
+    }
+    await expect(page.locator('link[href*="wet-boew"]')).toHaveCount(0);
+    await expect(page.locator('script[src*="jquery"]')).toHaveCount(0);
+    await expect(page.locator('link[href*="fontawesome"]')).toHaveCount(0);
+  }
+});
+
 test("desktop page-family lists use the available content width", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   for (const fixture of fixtures) {
@@ -151,30 +224,119 @@ test("desktop page-family lists use the available content width", async ({ page 
 
 test("page-family links keep visible focus in forced colours", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
-  await page.goto("/fr/gcds-role-page-preview/");
-  const link = page.locator(".gcds-role-nav a").first();
-  await link.focus();
-  await expect(link).toBeFocused();
-  const appearance = await link.evaluate((element) => {
-    const style = getComputedStyle(element);
-    return {
-      outlineStyle: style.outlineStyle,
-      outlineWidth: parseFloat(style.outlineWidth),
-      decoration: style.textDecorationLine
-    };
-  });
-  expect(appearance.outlineStyle).not.toBe("none");
-  expect(appearance.outlineWidth).toBeGreaterThan(0);
-  expect(appearance.decoration).toContain("underline");
-  const labelAppearance = await page.locator(".gcds-role-labels li").first().evaluate(
-    (element) => {
+  for (const route of ["/fr/gcds-role-page-preview/", "/en/", "/fr/"]) {
+    await page.goto(route);
+    const link = page.locator(route.includes("preview")
+      ? ".gcds-role-nav a"
+      : ".gcds-link-grid a").first();
+    await link.focus();
+    await expect(link).toBeFocused();
+    const appearance = await link.evaluate((element) => {
       const style = getComputedStyle(element);
       return {
-        borderStyle: style.borderTopStyle,
-        borderWidth: parseFloat(style.borderTopWidth)
+        outlineStyle: style.outlineStyle,
+        outlineWidth: parseFloat(style.outlineWidth),
+        decoration: style.textDecorationLine
       };
+    });
+    expect(appearance.outlineStyle).not.toBe("none");
+    expect(appearance.outlineWidth).toBeGreaterThan(0);
+    expect(appearance.decoration).toContain("underline");
+    const labels = page.locator(".gcds-role-labels li");
+    if (await labels.count()) {
+      const labelAppearance = await labels.first().evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          borderStyle: style.borderTopStyle,
+          borderWidth: parseFloat(style.borderTopWidth)
+        };
+      });
+      expect(labelAppearance.borderStyle).not.toBe("none");
+      expect(labelAppearance.borderWidth).toBeGreaterThan(0);
     }
-  );
-  expect(labelAppearance.borderStyle).not.toBe("none");
-  expect(labelAppearance.borderWidth).toBeGreaterThan(0);
+  }
+});
+
+test("real production pages keep keyboard order and visible focus", async ({ browser, page }) => {
+  for (const route of realProductionRoutes) {
+    await page.goto(route);
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const baseline = await context.newPage();
+    await baseline.goto(route);
+    await baseline.keyboard.press("Tab");
+    await expect(baseline.locator(".gcds-skip-link")).toBeFocused();
+    await baseline.keyboard.press("Enter");
+    await expect(baseline.locator("#main-content")).toBeFocused();
+    await context.close();
+
+    const normalLink = page.locator(".gcds-link-grid a").first();
+    await normalLink.focus();
+    const normalFocus = await normalLink.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return {
+        outline: style.outlineStyle,
+        width: parseFloat(style.outlineWidth)
+      };
+    });
+    expect(normalFocus.outline).not.toBe("none");
+    expect(normalFocus.width).toBeGreaterThan(0);
+
+    await page.keyboard.press("Tab");
+    const active = await page.evaluate(() => document.activeElement?.tagName);
+    expect(["A", "GCDS-HEADER", "GCDS-SIDE-NAV", "GCDS-FOOTER", "BUTTON"])
+      .toContain(active);
+  }
+});
+
+test("real production pages survive text enlargement and text spacing", async ({ page }) => {
+  for (const route of realProductionRoutes) {
+    await page.goto(route);
+    for (const scenario of [
+      { width: 1280, fontSize: "32px" },
+      { width: 320, fontSize: "16px" }
+    ]) {
+      await page.setViewportSize({ width: scenario.width, height: 900 });
+      await page.locator("html").evaluate((element, fontSize) => {
+        element.style.fontSize = fontSize;
+      }, scenario.fontSize);
+      await page.addStyleTag({
+        content: `
+          p, a, h1, h2, h3, li, dt, dd {
+            line-height: 1.5 !important;
+            letter-spacing: 0.12em !important;
+            word-spacing: 0.16em !important;
+            margin-block-end: 2em !important;
+          }
+        `
+      });
+      const layout = await page.locator("body").evaluate((body) => ({
+        overflow: document.documentElement.scrollWidth >
+          document.documentElement.clientWidth,
+        clipped: [...body.querySelectorAll(".gcds-link-grid a")].some((element) =>
+          element.scrollWidth > element.clientWidth ||
+          element.scrollHeight > element.clientHeight
+        )
+      }));
+      expect(layout.overflow, `${route} at ${scenario.width}px`).toBe(false);
+      expect(layout.clipped, `${route} at ${scenario.width}px`).toBe(false);
+      await expect(page.locator(".gcds-link-grid a").first()).toBeVisible();
+    }
+  }
+});
+
+test("real English and French home pages use the migrated GCDS content", async ({ page }) => {
+  for (const fixture of fixtures) {
+    await page.goto(`/${fixture.locale}/`);
+    await expect(page.locator("main h1")).toHaveCount(1);
+    await expect(
+      page.getByRole("heading", { name: fixture.collectionHeading, level: 2 })
+    ).toBeVisible();
+    expect(await page.locator(".gcds-page-family-section").count())
+      .toBeGreaterThan(2);
+    expect(await page.locator(".gcds-link-grid").count())
+      .toBeGreaterThan(2);
+    await expect(page.locator('link[href*="wet-boew"]')).toHaveCount(0);
+    await expect(page.locator('script[src*="jquery"]')).toHaveCount(0);
+    await expect(page.locator('link[href*="fontawesome"]')).toHaveCount(0);
+  }
 });
