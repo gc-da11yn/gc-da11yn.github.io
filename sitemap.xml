@@ -342,21 +342,6 @@
 	</url>
 	
 	<url>
-		<loc>https://a11y.canada.ca/en/tip-sheet-for-microsoft-powerpoint-presentation/</loc>
-		<lastmod>2025-09-19</lastmod>
-	</url>
-	
-	<url>
-		<loc>https://a11y.canada.ca/en/tip-sheet-for-microsoft-word/</loc>
-		<lastmod>2025-09-19</lastmod>
-	</url>
-	
-	<url>
-		<loc>https://a11y.canada.ca/en/tip-sheet-for-microsoft-outlook/</loc>
-		<lastmod>2025-09-19</lastmod>
-	</url>
-	
-	<url>
 		<loc>https://a11y.canada.ca/en/accessible-excel-workbooks-in-office-2016/</loc>
 		<lastmod>2025-09-19</lastmod>
 	</url>
@@ -523,21 +508,6 @@
 	
 	<url>
 		<loc>https://a11y.canada.ca/fr/enregistrements/</loc>
-		<lastmod>2025-09-19</lastmod>
-	</url>
-	
-	<url>
-		<loc>https://a11y.canada.ca/fr/feuille-de-conseils-pour-microsoft-word/</loc>
-		<lastmod>2025-09-19</lastmod>
-	</url>
-	
-	<url>
-		<loc>https://a11y.canada.ca/fr/feuille-de-conseils-pour-microsoft-outlook/</loc>
-		<lastmod>2025-09-19</lastmod>
-	</url>
-	
-	<url>
-		<loc>https://a11y.canada.ca/fr/feuille-de-conseils-pour-la-presentation-microsoft-powerpoint/</loc>
 		<lastmod>2025-09-19</lastmod>
 	</url>
 	
@@ -1674,5 +1644,35 @@
 	<url>
 		<loc>https://a11y.canada.ca/fr/deficiences-visuelles/</loc>
 		<lastmod>2026-10-19</lastmod>
+	</url>
+	
+	<url>
+		<loc>https://a11y.canada.ca/en/tip-sheet-for-microsoft-powerpoint-presentation/</loc>
+		<lastmod>2026-11-30</lastmod>
+	</url>
+	
+	<url>
+		<loc>https://a11y.canada.ca/en/tip-sheet-for-microsoft-word/</loc>
+		<lastmod>2026-11-30</lastmod>
+	</url>
+	
+	<url>
+		<loc>https://a11y.canada.ca/en/tip-sheet-for-microsoft-outlook/</loc>
+		<lastmod>2026-11-30</lastmod>
+	</url>
+	
+	<url>
+		<loc>https://a11y.canada.ca/fr/feuille-de-conseils-pour-microsoft-word/</loc>
+		<lastmod>2026-11-30</lastmod>
+	</url>
+	
+	<url>
+		<loc>https://a11y.canada.ca/fr/feuille-de-conseils-pour-microsoft-outlook/</loc>
+		<lastmod>2026-11-30</lastmod>
+	</url>
+	
+	<url>
+		<loc>https://a11y.canada.ca/fr/feuille-de-conseils-pour-la-presentation-microsoft-powerpoint/</loc>
+		<lastmod>2026-11-30</lastmod>
 	</url>
 </urlset>
