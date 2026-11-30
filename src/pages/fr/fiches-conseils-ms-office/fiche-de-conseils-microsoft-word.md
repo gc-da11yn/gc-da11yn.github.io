@@ -4,16 +4,16 @@ description: Référence rapide aux meilleures pratiques d’accessibilité pour
 toggle: Tip sheet for Microsoft Word
 ---
 
-# Créer des documents accessibles dans Word
+## Créer des documents accessibles dans Word
 Version 1.3 | Mars 2024
 
-## Collage de texte
+### Collage de texte
 Pour coller du contenu provenant d’une autre source :
 1.	placez le curseur à l’endroit souhaité;
 2.	appuyez sur <kbd>Maj</kbd> + <kbd>F10</kbd> (ou cliquez avec le bouton droit de la souris);
 3.	appuyez sur <kbd>T</kbd> (ou sous les **Options de collage**, sélectionnez **Conserver uniquement le texte**).
 
-## Rédaction de contenu
+### Rédaction de contenu
 -	Rédigez des phrases courtes.
 -	Utilisez des mots simples et courants, plutôt que du jargon ou un vocabulaire « impressionnant ».
 -	Définissez les abréviations dès la première utilisation, par exemple : Services partagés Canada (SPC).
@@ -21,11 +21,11 @@ Pour coller du contenu provenant d’une autre source :
 -	En français, incluez les accents sur les majuscules.
 -	Après avoir précisé les langues de vérification, utilisez les outils de **vérification linguistique** dans l’onglet **Révision**.
 
-## Titres
+### Titres
 -	Organisez les documents en utilisant l’onglet **Accueil** > le groupe **Styles** > les styles de **titre**. Par exemple, **Titre 1, Titre 2, Titre 3** en **ordre croissant**.
 -	Chaque titre doit être unique et descriptif.
 
-## Formatage du contenu
+### Formatage du contenu
 -	Formatez le contenu en appliquant **Styles**, au lieu des commandes de formatage direct dans le groupe **Police**, par exemple :
     -	appliquez le style **Élevé** au lieu de **Gras**;
     -	appliquez le style *Accentuation* au lieu de *Italique*.
@@ -39,17 +39,17 @@ Pour coller du contenu provenant d’une autre source :
 -	Pour visualiser les retours et les espaces, appuyez sur <kbd>Alt</kbd>, <kbd>L</kbd>, **(ZP)**, <kbd>8</kbd>; ou sélectionnez l’onglet **Accueil** > le groupe **Paragraphe** (si cela est nécessaire) > les marques de paragraphe **Afficher/masquer** (**¶**).
 -	Pour déplacer un paragraphe à la page suivante, insérez un saut de page en appuyant sur <kbd>Ctrl</kbd> + <kbd>Entrée</kbd>, au lieu des retours à la ligne vides.
 
-## Listes
+### Listes
 À partir de l’onglet **Accueil**, utilisez :
 -	**Puces** pour les listes non numérotées;
 1.	**Numérotation** pour les listes numérotées.
 
-## Liens
+### Liens
 -	Utilisez **toujours** un texte de lien significatif pour que le lecteur sache où le lien le mène, par exemple « <u>Services partagés Canada</u> », au lieu de « cliquez ici » ou « en savoir plus ».
 -	Les documents Word imprimés doivent également afficher l’URL.
 -	**N’** ajoutez **pas** d’hyperliens aux images.
 
-## Images
+### Images
 L’**Option de disposition** des images doit être réglé à **Aligné sur le texte** (à moins que l’image soit décorative). Sélectionnez l’image; appuyez sur les touches <kbd>Maj</kbd> + <kbd>F10</kbd> (ou cliquez avec le bouton droit de la souris); sélectionnez **Habillage**; et sélectionnez **Aligné sur le texte**.
 Toutes les images doivent être accompagnées d’un texte de remplacement. Ce texte doit transmettre le sens de l’image. Si une image est décorative, tapez « Décorative ».
 
@@ -67,7 +67,7 @@ Les images complexes (comme des graphiques et des tableaux) doivent être accomp
 -	SmartArt;
 -	les objets groupés.
 
-## Tableaux
+### Tableaux
 -	Utilisez les tableaux uniquement pour les données.
 -	Définissez tous les tableaux. Sélectionnez l’onglet **Création de tableau** > le groupe **Options de style de tableau** (si cela est nécessaire) > **Cochez** toutes les options pertinentes. La case **Ligne d’en-tête** est obligatoire.
 -	Au lieu d’ajouter un texte alternatif dans la boîte de dialogue **Propriétés du tableau**, insérez votre titre dans la ligne au-dessus du tableau. Sélectionnez l'onglet **Références** > **Insérer une légende** > changez l'option **Texte** à "Tableau" > puis saisissez le titre après le chiffre.
@@ -80,10 +80,10 @@ Les images complexes (comme des graphiques et des tableaux) doivent être accomp
 -	les cellules vides;
 -	les objets autres que du texte dans les cellules.
 
-## Supports
+### Supports
 **Évitez** les supports audio ou vidéo, ou les éléments d’animation dans un document Word.
 
-## Couleurs et contraste
+### Couleurs et contraste
 Lorsque vous ajoutez des couleurs à un document, sélectionnez la couleur **Automatique** et les couleurs d’**accentuation du thème**. Les utilisateurs peuvent facilement réduire leurs obstacles en appliquant leurs propres couleurs (à partir de l’onglet **Conception** > menu **Couleurs**).
 
 Assurez-vous que le contraste entre le texte et l’arrière-plan soit suffisant.
@@ -92,7 +92,7 @@ Les renseignements doivent être transmis par d’autres moyens que la couleur s
 **Ce qu’il faut éviter :**
 les images d’arrière-plan.
 
-## Langues
+### Langues
 Créez des documents distincts pour chaque langue afin d’optimiser l’accessibilité. Si vous devez créer un document multilingue, utilisez **Word pour bureau** pour définir la langue de vérification :
 1.	sélectionnez tous les paragraphes (appuyez sur <kbd>Ctrl</kbd> + <kbd>A</kbd>);
 2.	appuyez sur <kbd>Alt</kbd>, <kbd>R</kbd>, (ZL), <kbd>J</kbd>, <kbd>L</kbd> ou
@@ -100,7 +100,7 @@ sélectionnez l’onglet **Révision** > le groupe **Langue** (si cela est néce
 
 Définissez la langue des paragraphes en fonction de leur langue.
 
-## Vérification de l’accessibilité
+### Vérification de l’accessibilité
 Pour utiliser le vérificateur d’accessibilité, sélectionnez :
 1.	l’onglet **Révision**;
 2.	le groupe **Accessibilité**;
@@ -109,7 +109,7 @@ Pour utiliser le vérificateur d’accessibilité, sélectionnez :
 
 Le vérificateur d’accessibilité est un bon début, mais il ne permet pas de détecter tous les problèmes.
 
-## De Word à PDF
+### De Word à PDF
 **Remarque :** La plupart des fichiers PDF ne sont pas accessibles. Dans la mesure du possible, transmettez votre document Word. Si vous devez créer une version PDF de votre document :
 1.	appuyez sur <kbd>Alt</kbd>, <kbd>F</kbd>, <kbd>I</kbd>, <kbd>U</kbd> ou    sélectionnez l’onglet **Fichier** > le menu **Exporter** > le sous-menu **Créer un document PDF/XPS** > **Créer PDF/XPS**;
 2.	à partir de la boîte de dialogue **Publier comme PDF ou XPS**, sélectionnez le bouton **Options**;

@@ -8,6 +8,7 @@
 const fs = require('fs').promises;
 const path = require('path');
 const { execSync } = require('child_process');
+const { JSDOM } = require('jsdom');
 
 describe('Eleventy Build Validation', () => {
 
@@ -94,6 +95,54 @@ describe('Eleventy Build Validation', () => {
     test('CSS is properly linked', async () => {
       const htmlContent = await fs.readFile('_site/en/index.html', 'utf8');
       expect(htmlContent).toContain('da11yn.css');
+    });
+
+    test.each([
+      {
+        route: 'en/tip-sheet-for-microsoft-word',
+        title: 'Tip sheet for Microsoft Word',
+        headingCount: 15
+      },
+      {
+        route: 'en/tip-sheet-for-microsoft-powerpoint-presentation',
+        title: 'Tip sheet for Microsoft PowerPoint Presentation',
+        headingCount: 17
+      },
+      {
+        route: 'en/tip-sheet-for-microsoft-outlook',
+        title: 'Tip sheet for Microsoft Outlook',
+        headingCount: 15
+      },
+      {
+        route: 'fr/feuille-de-conseils-pour-microsoft-word',
+        title: 'Feuille de conseils pour Microsoft Word',
+        headingCount: 15
+      },
+      {
+        route: 'fr/feuille-de-conseils-pour-la-presentation-microsoft-powerpoint',
+        title: 'Feuille de conseils pour la présentation Microsoft PowerPoint',
+        headingCount: 17
+      },
+      {
+        route: 'fr/feuille-de-conseils-pour-microsoft-outlook',
+        title: 'Feuille de conseils pour Microsoft Outlook',
+        headingCount: 15
+      }
+    ])('$route has a single page title and sequential heading hierarchy', async ({ route, title, headingCount }) => {
+      const html = await fs.readFile(path.join('_site', route, 'index.html'), 'utf8');
+      const document = new JSDOM(html).window.document;
+      const main = document.querySelector('main');
+      const pageTitles = main.querySelectorAll('h1');
+      const headings = [...main.querySelectorAll('h1, h2, h3, h4, h5, h6')];
+
+      expect(pageTitles).toHaveLength(1);
+      expect(pageTitles[0].textContent.trim()).toBe(title);
+      expect(headings.map((heading) => Number(heading.tagName[1]))).toEqual([
+        1,
+        2,
+        ...Array(headingCount - 2).fill(3),
+        2
+      ]);
     });
   });
 

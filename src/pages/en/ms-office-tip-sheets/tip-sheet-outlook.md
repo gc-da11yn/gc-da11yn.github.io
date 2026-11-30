@@ -4,16 +4,16 @@ description: Simple reference for creating accessible emails in Outlook.
 toggle: Feuille de conseils pour Microsoft Outlook
 ---
 
-# Create accessible emails in Outlook
+## Create accessible emails in Outlook
 Version 1.3 | March 2024
 
-## Pasting text
+### Pasting text
 When pasting content from another source:
 1.	place cursor in desired location
 2.	press <kbd>Shift</kbd> + <kbd>F10</kbd> (or right-click)
 3.	press <kbd>T</kbd> (or under **Paste options**, select **Keep Text Only**).
 
-## Writing content
+### Writing content
 -	Write in plain language.
 -	Use **sans serif** fonts (like **Arial**) instead of serif fonts (like **Times New Roman**).
 -	Use **Sentence case** instead of Title Case (beginning each word with a capital) or ALL CAPS, even for headings.
@@ -21,24 +21,24 @@ When pasting content from another source:
 -	Use simple and common word; instead of jargon or ‘impressive’ vocabulary.
 
 
-## Headings
+### Headings
 - Organize longer emails using the **Format text** tab > **Style** menu > **Heading** styles. For example, **Heading 1, Heading 2, Heading 3** in ascending order as needed.
 - Each heading must be unique and descriptive.
 
 
-## Formatting content
+### Formatting content
 - Align text to the left; instead of Center, Right or Justify.
 - Use predefined **Styles** to format text (**Normal** for body text, **Strong** for Bold, and Emphasis for Italic).
 - Use the default Outlook Theme. Other themes can introduce accessibility barriers.
 - Avoid directly formatting text (commands in the **Message** tab > **Basic Text** group, or **Format Text** tab > **Font** group).
 
-## Links
+### Links
 Provide explicit names for links. For example, “discover offers” instead of “click here” or “learn more.”
 
-## Lists
+### Lists
 For lists, use bullets or numbered lists from **Home** tab > **Basic Text** group > **Bullets** menu.
 
-## Images
+### Images
 Images must have the **Layout Option** set as **In Line with Text** (unless decorative). Select image > press <kbd>Shift</kbd> + <kbd>F10</kbd> (or right-click) > select **Wrap Text** > select **In Line with Text**.
 
 All images require descriptive alternative text (Alt Text). It must convey the meaning of the image. If an image is decorative, type “Decorative”.
@@ -57,7 +57,7 @@ Complex images (like graphs and charts) require **Alt Text** and a **Long descri
 - SmartArt
 - grouped objects
 
-## Tables
+### Tables
 - Use tables for data only.
 - Define all tables. Select **Table Design** tab > **Table Style Options** group (if necessary) > **Check** all relevant options. **Header Row** is mandatory.
 
@@ -69,11 +69,11 @@ Complex images (like graphs and charts) require **Alt Text** and a **Long descri
 - empty cells
 - non-text objects into cells.
 
-## Media
+### Media
 - Attach audio and video media to the email; instead of adding them to the email body.
 - Follow your department's guidelines for signature requirements.
 
-## Colour and contrast
+### Colour and contrast
 When composing an email, stick to the **Automatic** colour and **Theme Accent** colours. This way recipients can easily reduce barriers by applying custom colours that meet their needs (using **Format Text** tab > **Styles** group > **Change Styles** menu > **Colors** sub-menu).
 
 Make sure there is sufficient contrast between the text and the background.
@@ -82,7 +82,7 @@ Information must be conveyed using more than colour alone. For example, add a bo
 **Things to avoid**:
 background images
 
-## Languages
+### Languages
 - Write separate English and French email messages.
 - Set the proofing language:
   1.	select entire message (press <kbd>Ctrl</kbd> + <kbd>A</kbd>);
@@ -102,12 +102,12 @@ background images
     4.	From **Outlook for desktop** set the proofing language according to the paragraph content.
 - Before sending an email, always set the proofing language by paragraph.
 
-## Email signatures
+### Email signatures
 **Avoid** using images as part of your signature. Do not use images of text.
 
 Follow your organization's signature guidelines.
 
-## Accessibility check
+### Accessibility check
 To run the accessibility checker, select:
 1.	**Review** tab
 2.	**Accessibility** group

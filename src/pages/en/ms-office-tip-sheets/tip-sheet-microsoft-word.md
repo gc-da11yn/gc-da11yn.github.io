@@ -4,16 +4,16 @@ description: Quick reference to accessible best practices for Word documents.
 toggle: Feuille de conseils pour Microsoft Word
 ---
 
-# Create accessible documents in Word
+## Create accessible documents in Word
 Version 1.3 | March 2024
 
-## Pasting text
+### Pasting text
 When pasting content from another source:
 1.	place cursor in desired location
 2.	press <kbd>Shift</kbd> + <kbd>F10</kbd> (or right-click)
 3.	press <kbd>T</kbd> (or under **Paste options**, select **Keep Text Only**).
 
-## Writing content
+### Writing content
 -	Write short sentences.
 -	Use simple and common word; instead of jargon or ‘impressive’ vocabulary.
 -	Define abbreviations on first use, for example: Shared Services Canada (SSC).
@@ -21,11 +21,11 @@ When pasting content from another source:
 -	In French, include accents on capitals.
 -	After specifying proofing languages, use the **Proofing** tools on the **Review** tab.
 
-## Headings
+### Headings
 -	Organize documents using the **Home** tab > **Style** group > **Heading** styles. For example, **Heading 1, Heading 2, Heading 3** in **ascending order**.
 -	Each heading must be unique and descriptive.
 
-## Formatting content
+### Formatting content
 -	Format content by applying **Styles**; instead of the direct formatting commands in the **Fonts** group, for example:
     -	apply **Strong** style; instead of **Bold**;
     -	apply *Emphasis* style; instead of *Italic*.
@@ -41,17 +41,17 @@ When pasting content from another source:
 
 
 
-## Lists
+### Lists
 From the **Home** tab use:
 - **Bullets** for unordered lists.
 1. **Numbering** for ordered lists.
 
-## Links
+### Links
 -	**Always** use meaningful link text so your reader knows where the link takes them like “<u>Shared Services Canada</u>”; instead of “Click here” or “learn more.”
 -	Printed Word documents must also display the URL.
 -	**Do not add** hyperlinks to images.
 
-## Images
+### Images
 All images must have the **Layout Option** set to **In Line with Text** (unless decorative). Select the image; press <kbd>Shift</kbd> + <kbd>F10</kbd> (or right-click); select **Wrap Text**; then select **In Line with Text.**
 
 All images require descriptive alternative text (Alt Text). It must convey the meaning of the image. If an image is decorative, type “Decorative”.
@@ -70,7 +70,7 @@ Complex images (like graphs and charts) require **Alt Text** and a **Long descri
 -	SmartArt
 -	grouped objects
 
-## Tables
+### Tables
 -	Use tables for data only.
 -	Define all tables. Select **Table Design** tab > **Table Style Options** group (if necessary) > **Check** all relevant options. **Header Row** is mandatory.
 -	Instead of adding alternative text to **Table Properties** dialogue box, insert your title in the line above the table. Select **References** tab > **Insert Caption** > change the label option to “**Table**” > then enter the title after the number.
@@ -83,10 +83,10 @@ Complex images (like graphs and charts) require **Alt Text** and a **Long descri
 -	empty cells
 -	non-text objects into cells.
 
-## Media
+### Media
 **Avoid** adding audio, video or animations into a Word document.
 
-## Colour and contrast
+### Colour and contrast
 When adding colours to a document, stick to the **Automatic** colour and **Theme Accent** colours. Users can easily reduce barriers by applying custom colours that meet their needs (using **Design** tab > **Colors** menu).
 
 Make sure there is sufficient contrast between the text and the background.
@@ -95,7 +95,7 @@ Information must be conveyed using more than colour alone. For example, add a bo
 **Things to avoid**:
 background images
 
-## Languages
+### Languages
 Create separate documents for each language to maximize accessibility. If you must create a multilingual document, use **Word for desktop** to set the proofing language:
 1.	Select all paragraphs (press <kbd>Ctrl</kbd> + <kbd>A</kbd>);
 2.	Press <kbd>Alt</kbd>, <kbd>R</kbd>, **(ZL)**, <kbd>U</kbd>, <kbd>L</kbd> or
@@ -103,7 +103,7 @@ select **Review** tab > **Language** group (if necessary) > **Language** menu > 
 
 Set the language of paragraphs based on their language.
 
-## Accessibility check
+### Accessibility check
 To run the accessibility checker, select:
 1.	**Review** tab
 2.	**Accessibility** group
@@ -112,7 +112,7 @@ To run the accessibility checker, select:
 
 The accessibility checker is a great start, but it won’t catch every issue.
 
-## Word to PDF
+### Word to PDF
 **Note:** Most PDF files are not accessible. When possible, share your Word document.
 
 If you must create a PDF version of your document:

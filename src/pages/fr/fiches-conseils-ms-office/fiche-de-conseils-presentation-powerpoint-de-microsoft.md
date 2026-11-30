@@ -4,10 +4,10 @@ description: Référencez facilement les meilleures pratiques accessibles pour l
 toggle: Tip sheet for Microsoft PowerPoint Presentation
 ---
 
-# Créer des présentations accessibles dans PowerPoint
+## Créer des présentations accessibles dans PowerPoint
 Version 1.3 | Mars 2024
 
-## Masque des diapositives
+### Masque des diapositives
 Dans la mesure du possible, formatez vos diapositives à l’aide de l’onglet **Masque des diapositives**. Pour ouvrir cet onglet, sélectionnez :
 1.	l’onglet **Affichage**;
 2.	le groupe **Modes Masque** (si cela est nécessaire);
@@ -17,7 +17,7 @@ Lorsque les dispositions de diapositives disponible ne répondent pas à vos bes
 
 **Évitez** d’ajouter du contenu à partir de l’onglet **Insertion**.
 
-## Collage de texte
+### Collage de texte
 Pour coller du contenu provenant d’une autre source :
 1.	placez le curseur à l’endroit souhaité;
 2.	appuyez sur <kbd>Maj</kbd> + <kbd>F10</kbd> (ou cliquez avec le bouton droit de la souris);
@@ -34,23 +34,23 @@ Pour ajouter un espace réservé à partir de l’onglet **Masque des diapositiv
 
 **Mise en garde :** Chaque disposition de diapositive doit inclure un espace réservé **Titre** et un espace réservé **Pied de page** (numéro de diapo <#>).
 
-## Titres de diapositive
+### Titres de diapositive
 Chaque diapositive doit avoir un titre **unique**. Si le contenu se poursuit sur la diapositive suivante, ajoutez « (1 de 2) » à la fin du titre.
 
-## Polices et tailles
+### Polices et tailles
 Utilisez des polices **sans empattement** (tel que **Arial**) au lieu de polices avec empattement (tell que **Times New Roman**). La taille de police des titres est 24 points ou plus et celle du corps de texte est de 18 points ou plus.
 
-## Formatage du texte
+### Formatage du texte
 **Utilisez l’alignement à gauche** pour le contenu textuel. Évitez d’utiliser du texte justifié.
 
 Pour augmenter l'espacement entre les lignes de texte, utilisez les zones **Avant**, **Après** et **Interligne** dans la boîte de dialogue **Paragraphe**. N'appuyez pas sur la touche **Entrée** pour ajouter un espacement supplémentaire.
 
-## Liens
+### Liens
 Utilisez **toujours** un texte de lien significatif pour que le lecteur sache où le lien le mène, par exemple « <u>Services partagés Canada</u> », au lieu de « cliquez ici ».
 
 Les présentations PowerPoint imprimées doivent également afficher l’URL.
 
-## Images
+### Images
 Toutes les images doivent être accompagnées d’un texte de remplacement. Ce texte doit transmettre le sens de l’image. Si une image est décorative, tapez « Décorative ».
 
 Pour accéder au panneau **Texte de remplacement** :
@@ -65,7 +65,7 @@ Les images complexes (comme des graphiques et des tableaux) doivent être accomp
 -	SmartArt;
 -	les objets groupés.
 
-## Tableaux
+### Tableaux
 -	Utilisez les tableaux uniquement pour les données.
 -	Définissez tous les tableaux. Sélectionnez l’onglet **Création de tableau** > le groupe **Options de style de tableau** (si cela est nécessaire) > **Cochez** toutes les options pertinentes. **Ligne d’en-tête** est obligatoire.
 
@@ -77,7 +77,7 @@ Les images complexes (comme des graphiques et des tableaux) doivent être accomp
 -	les cellules vides;
 -	les objets autres que du texte dans les cellules.
 
-## Supports
+### Supports
 Pour le contenu **audio** :
 1.	les transcriptions sont obligatoires;
 2.	les sous-titres sont facultatifs;
@@ -90,7 +90,7 @@ Pour le contenu **vidéo** :
 
 **Évitez** d’utiliser des éléments interactifs, des éléments d’animation et d’autres effets visuels.
 
-## Couleurs et contraste
+### Couleurs et contraste
 Lorsque vous ajoutez des couleurs à une présentation, sélectionnez la couleur **Automatique** et les couleurs d’**accentuation du thème**. Les utilisateurs peuvent facilement réduire leurs obstacles en appliquant leurs propres couleurs (à partir de l’onglet **Conception** > le group **Variantes**).
 
 Assurez-vous que le contraste entre le texte et l’arrière-plan soit suffisant.
@@ -100,12 +100,12 @@ Les renseignements doivent être transmis par d’autres moyens que la couleur s
 -	les images d’arrière-plan;
 -	le placement d’un texte par-dessus une image.
 
-## Ordre de lecture
+### Ordre de lecture
 L’ordre de lecture est l’ordre naturel que suivraient vos yeux en regardant une diapositive. Assurez-vous que l’ordre de lecture de chaque diapositive est approprié en cliquant juste à l’extérieur de la diapositive, puis en utilisant la touche de **tabulation** pour faire défiler le contenu. Vous verrez ainsi l’ordre actuel de votre contenu.
 
 Corrigez les problèmes d’ordre de lecture dans le volet **Ordre de lecture** ou dans le volet **Sélection** (pour les versions Office plus anciennes que la version 365).
 
-## Langues
+### Langues
 Précisez la langue de vérification pour chaque diapositive. Sélectionnez :
 1.	tous les objets de la diapositive (appuyez sur les touches <kbd>Ctrl</kbd> + <kbd>A</kbd>);
 2.	l’onglet **Révision**;
@@ -115,7 +115,7 @@ Précisez la langue de vérification pour chaque diapositive. Sélectionnez :
 
 Évitez de créer des documents bilingues, car cela réduit leur accessibilité.
 
-## Vérification de l’accessibilité
+### Vérification de l’accessibilité
 Pour utiliser le vérificateur d’accessibilité, sélectionnez :
 1.	l’onglet **Révision**;
 2.	le groupe **Accessibilité**;
@@ -124,10 +124,10 @@ Pour utiliser le vérificateur d’accessibilité, sélectionnez :
 
 Le vérificateur d’accessibilité est un bon début, mais il ne permet pas de détecter tous les problèmes.
 
-## Présentation
+### Présentation
 Pendant la présentation, décrivez les objets visuels importants figurant sur chaque diapositive.
 
-## De PowerPoint à PDF
+### De PowerPoint à PDF
 **Remarque** : La plupart des fichiers PDF ne sont pas accessibles. Dans la mesure du possible, transmettez votre présentation PowerPoint. Si vous devez créer une version PDF de votre présentation :
 1.	appuyez sur <kbd>Alt</kbd>, <kbd>F</kbd>, <kbd>I</kbd>, <kbd>UA</kbd> ou sélectionnez l’onglet **Fichier** > le menu **Exporter** > le sous-menu **Créer un document PDF/XPS** > **Créer PDF/XPS**;
 2.	à partir de la boîte de dialogue **Publier comme PDF ou XPS**, sélectionnez le bouton **Options**;

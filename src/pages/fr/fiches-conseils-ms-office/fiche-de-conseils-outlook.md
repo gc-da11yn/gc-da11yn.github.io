@@ -4,39 +4,39 @@ description: Référence simple pour la création d’un courrier électronique 
 toggle: Tip sheet for Microsoft Outlook
 ---
 
-# Créer des courriels accessibles dans Outlook
+## Créer des courriels accessibles dans Outlook
 Version 1.3 | Mars 2024
 
-## Collage de texte
+### Collage de texte
 Pour coller du contenu provenant d’une autre source :
 1.	placez le curseur à l’endroit souhaité;
 2.	appuyez sur <kbd>Maj</kbd> + <kbd>F10</kbd> (ou cliquez avec le bouton droit de la souris);
 3.	appuyez sur <kbd>T</kbd> (ou sous les **Options de collage**, sélectionnez **Conserver uniquement le texte**).
 
-## Rédaction de contenu
+### Rédaction de contenu
 - Écrivez en langage simple.
 - Utilisez des polices **sans empattement** (comme **Arial**) au lieu des polices avec empattement (comme **Times New Roman**).
 - Utilisez la **majuscule en début de phrase** au lieu de majuscules en début de chaque mot ou de TOUT EN MAJUSCULES, même pour les titres.
 - Définissez les abréviations dès la première utilisation, par exemple : Services partagés Canada (SPC).
 - Utilisez des mots simples et courants, plutôt que du jargon ou un vocabulaire « impressionnant ».
 
-## Titres
+### Titres
 - Organisez les courriels plus longs en utilisant l’onglet **Format du texte** > le menu **Style** > les styles de **Titre**. Par exemple, **Titre 1, Titre 2, Titre 3** en ordre croissant, au besoin.
 - Chaque titre doit être unique et descriptif.
 
-## Formatage du contenu
+### Formatage du contenu
 - Alignez le texte à gauche, plutôt qu’au centre, à la droite ou justifiés.
 - Utilisez les **Styles** prédéfinis pour formater du texte (Normal pour le corps du texte, **Élevé** pour le texte en gras, et Accentuation pour le texte en italique).
 - Utilisez le thème Outlook par défaut. Les autres thèmes peuvent présenter des obstacles en matière d’’accessibilité.
 - Éviter de formater le texte directement  (les commandes de l’onglet **Message** > groupe **Texte simple**, ou l’onglet **Format du texte** > groupe **Police**).
 
-## Liens
+### Liens
 Donnez des noms précis aux liens. Par exemple, « découvrez les offres » au lieu de « cliquez ici » ou « en savoir plus ».
 
-## Listes
+### Listes
 Pour les listes, utilisez des listes à puces ou des listes numérotées à partir de l’onglet **Accueil** > du groupe **Texte simple** > et du menu **Puces**.
 
-## Images
+### Images
 L’**Option de mise en page** des images doit être définie sur **Aligné sur le texte** (à moins qu’elles ne soient décoratives). Sélectionnez l’image > appuyez sur les touches <kbd>Maj</kbd> + <kbd>F10</kbd> (ou cliquez avec le bouton droit de la souris) > sélectionnez **Habiller le texte** > sélectionnez **Aligné sur le texte**.
 
 Toutes les images doivent être accompagnées d’un texte de remplacement. Ce texte doit transmettre le sens de l’image. Si une image est décorative, tapez « Décorative ».
@@ -55,7 +55,7 @@ Les images complexes (comme des graphiques et des tableaux) doivent être accomp
 - SmartArt;
 - les objets groupés.
 
-## Tableaux
+### Tableaux
 - Utilisez les tableaux uniquement pour les données.
 - Définissez tous les tableaux. Sélectionnez l’onglet **Création de tableau** > le groupe **Options de style de tableau** (si cela est nécessaire) > **Cochez** toutes les options pertinentes. **Ligne d’en-tête** est obligatoire.
 
@@ -67,11 +67,11 @@ Les images complexes (comme des graphiques et des tableaux) doivent être accomp
 - les cellules vides;
 - les objets autres que du texte dans les cellules.
 
-## Supports
+### Supports
 - Joignez les supports audio ou vidéo au courriel, au lieu des ajoutés dans le corps du courriel.
 - Respectez les directives de votre ministère en ce qui concerne les exigences en matière de signature.
 
-## Couleurs et contraste
+### Couleurs et contraste
 Lors de la rédaction d'un courriel, utilisez les couleurs **Automatiques** et les couleurs **d'accentuation du thème**. De cette façon, les destinataires peuvent facilement réduire leurs obstacles en appliquant leurs propres couleurs (à partir de l'onglet **Format du texte** > groupe **Styles** > menu **Modifier les styles** > sous-menu **Couleurs**).
 
 Assurez-vous que le contraste entre le texte et l’arrière-plan soit suffisant.
@@ -80,7 +80,7 @@ Les renseignements doivent être transmis par d’autres moyens que la couleur s
 **Ce qu’il faut éviter** :
 les images d’arrière-plan.
 
-## Langues
+### Langues
 - Rédigez des courriels distincts en français et en anglais.
   -	Définissez la langue de vérification :
     1.	sélectionnez tout le message (appuyez sur les touches <kbd>Ctrl</kbd> + <kbd>A</kbd>);
@@ -100,12 +100,12 @@ les images d’arrière-plan.
     4.	à partir de **Outlook pour ordinateur de bureau**, définissez la langue de vérification en fonction du contenu du paragraphe.
 - Avant d’envoyer un courriel, définissez toujours la langue de vérification pour chaque paragraphe.
 
-## Signature de courriel
+### Signature de courriel
 **Évitez** d'utiliser des images dans votre signature. N'utilisez pas d'images de texte.
 
 Suivez les directives de votre organisation en matière de signature.
 
-## Vérification de l’accessibilité
+### Vérification de l’accessibilité
 Pour utiliser le vérificateur d’accessibilité, sélectionnez :
 1.	l’onglet **Révision**;
 2.	le groupe **Accessibilité**;
