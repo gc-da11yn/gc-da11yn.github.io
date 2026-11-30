@@ -70,6 +70,16 @@ describe('Eleventy Build Validation', () => {
       expect(enContent).toContain('lang="en"');
       expect(frContent).toContain('lang="fr"');
     });
+
+    test('generates the updated captioning checklists in both languages', async () => {
+      const enContent = await fs.readFile('_site/en/captioning-checklist/index.html', 'utf8');
+      const frContent = await fs.readFile('_site/fr/liste-de-controle-pour-le-sous-titrage/index.html', 'utf8');
+
+      expect(enContent).toContain('If the captions or transcript were automatically generated or drafted');
+      expect(enContent).toContain('at least 4.5:1 for normal text, or 3:1 for large text');
+      expect(frContent).toContain('Si les sous-titres ou la transcription ont été générés automatiquement');
+      expect(frContent).toContain('4,5:1 pour le texte normal ou de 3:1 pour le texte de grande taille par rapport à leur arrière-plan immédiat');
+    });
   });
 
   describe('HTML Structure', () => {
