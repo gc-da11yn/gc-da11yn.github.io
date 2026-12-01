@@ -20,6 +20,7 @@ Do not edit files inside `node_modules/@gcds-core/` or replace the GCDS base CSS
 
 - Site-owned GCDS CSS: `src/_scss/gcds-foundation.scss`
 - Site-owned GCDS JavaScript: none
+- Site-owned icon dependency: Font Awesome 5.8.1, retained only for verified gaps in the current GCDS icon set
 - Purpose of the current CSS: keep native fallbacks available before component upgrade and present migrated secondary interfaces without recreating WET
 - Production GCDS base assets: not modified
 
@@ -35,6 +36,66 @@ Add a new section for each customization using the following fields:
 - **What changed**: Plain-language description
 - **Accessibility impact**: Keyboard, screen reader, language, reflow, or no-JavaScript behavior
 - **Removal condition**: Change that would let the customization be removed
+
+## Icon library and GCDS gap policy
+
+### Status
+
+Active, with unsupported icons reviewed individually as they are migrated
+
+### Related issue
+
+[Migrate remaining inline content dependencies #825](https://github.com/gc-da11yn/gc-da11yn.github.io/issues/825)
+
+### Files
+
+- `src/_includes/partials/head.njk`
+- `src/_includes/partials/contribute.njk`
+- `src/_includes/partials/download.njk`
+- `src/_includes/partials/office-toc.njk`
+- `src/_includes/partials/pageListLink.njk`
+- `src/_includes/partials/pageListTable.njk`
+- Content files that contain Font Awesome classes
+
+### GCDS option checked
+
+The [GCDS Icon component](https://design-system.canada.ca/en/components/icon/) supports:
+
+- Information and state icons: `info-circle`, `warning-triangle`, `exclamation-circle`, and `checkmark-circle`
+- Direction and disclosure icons: `arrow-up`, `arrow-down`, `arrow-up-down`, and the four `chevron-*` names
+- Action icons: `close`, `download`, `email`, `external`, `filter`, `phone`, `search`, `sort`, and `tune`
+
+Use `<gcds-icon>` for a verified direct match. This covers existing search, download, email, external-link, exclamation, filter, sorting, and related action icons.
+
+### Why it is needed
+
+GCDS does not currently provide every visual identity used by the toolkit. Font Awesome remains useful for unsupported content or product icons, including GitHub, source code, discussion, thumbs-up and thumbs-down, Office and PDF file types, Visio, checklist, tools, server, report, and similar content-specific symbols.
+
+A GCDS icon must not be assigned an unsupported `name`, and a different available symbol must not be substituted when it changes the meaning. An icon should be removed as redundant when adjacent visible text already communicates the complete message.
+
+### What changed
+
+Font Awesome is classified as an external icon dependency with a narrow exception policy:
+
+1. Use a GCDS icon when the official component provides the required meaning.
+2. Use native text, a link, or CSS when no separate icon is necessary.
+3. Retain Font Awesome only when an unsupported visual identity remains intentionally useful.
+4. Record each retained icon family as a GCDS gap when the owning page or partial is migrated.
+5. Do not load WET and GCDS framework assets together merely to obtain the Font Awesome stylesheet; future GCDS pages that need a Font Awesome gap must load only the isolated, versioned icon dependency approved for that page.
+
+The current Font Awesome 5.8.1 stylesheet on WET pages remains outside this GCDS policy until the owning interface is migrated. A GCDS page must not inherit that WET stylesheet through a shared legacy head.
+
+### Accessibility impact
+
+- Icons supplement visible localized text; the icon is never the only means of conveying a file type, action, state, warning, or link purpose.
+- Decorative icons remain hidden from the accessibility tree. Meaningful or standalone icons require a localized accessible name and are reviewed as controls, not decoration.
+- GCDS icons require JavaScript to upgrade, so essential actions and information must retain native HTML text when JavaScript is unavailable.
+- Existing icon colours require 3:1 non-text contrast when needed to understand the information or control.
+- Tests for migrated interfaces verify that missing icons do not remove names, file types, link purposes, keyboard access, or no-JavaScript content.
+
+### Removal condition
+
+Remove an individual Font Awesome exception when GCDS adds an equivalent supported icon, the icon becomes redundant, or an accessible local replacement is approved without changing meaning. Remove the Font Awesome dependency entirely only after source and generated-output inventories confirm that no documented exception remains.
 
 ## Header fallback visibility
 
@@ -336,6 +397,46 @@ The stylesheet restores disc markers and indentation for unordered lists, decima
 ### Removal condition
 
 Remove or reduce these rules if GCDS provides a documented global content-list default or a supported content wrapper that restores native list presentation without affecting navigation and fallback lists.
+
+## Do and don't content comparison layout
+
+### Status
+
+Active
+
+### Related issue
+
+[Migrate remaining inline content dependencies #825](https://github.com/gc-da11yn/gc-da11yn.github.io/issues/825)
+
+### Files
+
+- `src/_scss/gcds-foundation.scss`
+- The six Markdown pages under `src/pages/en/design-accessible-services/`
+- The six Markdown pages under `src/pages/fr/principes-de-conception-pour-des-services-accessibles/`
+
+### GCDS option checked
+
+The pages use the documented `checkmark-circle` and `close` values from the `<gcds-icon>` component. The visible H2 text supplies the full localized meaning, so both icons are decorative. The content grid uses native `section`, heading, list, and CSS Grid semantics rather than a content card or custom component.
+
+### Why it is needed
+
+The GCDS layout does not provide the Bootstrap `row` and `col-md-6` classes previously used for each paired recommendation list. The Do and Don't sections need a simple responsive relationship after the WET styles are removed.
+
+### What changed
+
+The twelve bilingual pages now use one `.gcds-do-dont-grid` container with two semantic sections. The layout stacks at narrow widths and becomes two equal columns at 48 rem. WET Bootstrap and Font Awesome heading classes were removed, and the headings use decorative GCDS icons with the existing visible labels.
+
+### Accessibility impact
+
+- The document order remains Do or À faire first, followed by Don't or the French equivalent.
+- Each section retains one native H2 and list.
+- The icon contributes no accessible name; the visible heading remains the complete name.
+- The content remains readable if icon JavaScript is unavailable.
+- Playwright verifies both columns, 320 CSS pixel reflow, failed GCDS upgrade, PDF links, and English/French structural parity.
+
+### Removal condition
+
+Remove or replace the site-owned grid rules if a documented GCDS or CSS Shortcut pattern provides the same native two-section relationship without additional JavaScript or loss of the no-JavaScript baseline. Reassess the icon choice if GCDS adds a more specific recommendation icon.
 
 ## Notice fallback visibility and presentation
 

@@ -8,10 +8,10 @@ tags:
   - designCourse
 ---
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> Do’s
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> Do’s
 
 - Use high-contrast colours (4.5 to 1 for level AA) and test your colour scheme by using the high contrast setting of your computer
 - Include videos and audio captions, and a basic or descriptive transcript
@@ -35,10 +35,10 @@ tags:
 - Publish all information on web pages
 
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Don’ts
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Don’ts
 
 - Don’t use bright contrasting colours
 - Don’t rely solely on visuals in a video to convey information
@@ -60,5 +60,5 @@ tags:
 - Don’t bury information in downloads
 
 
-</div>
+</section>
 </div>

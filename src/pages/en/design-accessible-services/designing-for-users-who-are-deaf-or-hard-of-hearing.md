@@ -12,10 +12,10 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 
 - <a href="{{ pathPrefix }}/docs/posters/Hearing-en_2023.pdf" download>Designing for users who are deaf or hard of hearing (<abbr title="Portable Document Format">PDF</abbr>, 53 <abbr title="KiloByte">KB</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> Do
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> Do
 
 - Write in plain language
 - Use subtitles or provide transcripts for videos
@@ -23,10 +23,10 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 - Break up content with sub-headings, images and videos
 - Let users ask for their preferred communication support when booking appointments
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Don't
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Don't
 
 - Use complicated words or figures of speech
 - Put content in audio or video only
@@ -34,5 +34,5 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 - Make users read long blocks of content
 - Make telephone the only means of contact for users
 
-</div>
+</section>
 </div>

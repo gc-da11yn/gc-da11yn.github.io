@@ -12,10 +12,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 
 - <a href="{{ pathPrefix }}/docs/posters/Sourds-fr_2023.pdf" download>Concevoir pour les utilisateurs sourds ou malentendants (<abbr lang="en" title="Portable Document Format">PDF</abbr>, 70 <abbr title="kilo-octet">ko</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> À faire
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> À faire
 
 - Écrire dans un langage clair
 - Utiliser des sous-titres ou fournir des transcriptions pour les vidéos
@@ -23,10 +23,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Segmenter le contenu avec des sous-titres, des images et des vidéos
 - Laisser les utilisateurs choisir leur moyen de communication préféré lors des réservations
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Chose à ne pas faire
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Chose à ne pas faire
 
 - Utiliser des mots compliqués ou des figures de style
 - Mettre du contenu audio ou vidéo uniquement
@@ -34,5 +34,5 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Forcer les utilisateurs à lire des textes très longs
 - Imposer le téléphone comme seul moyen de communication pour les utilisateurs
 
-</div>
+</section>
 </div>
