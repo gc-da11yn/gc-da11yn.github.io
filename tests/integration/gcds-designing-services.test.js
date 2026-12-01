@@ -40,7 +40,7 @@ const courseRoutePair = [
 function build() {
   execSync('rm -rf _site && npm run build', {
     stdio: 'pipe',
-    env: { ...process.env, ELEVENTY_ENV: 'development' }
+    env: { ...process.env, ELEVENTY_ENV: 'dev' }
   });
 }
 
@@ -110,6 +110,15 @@ describe('GCDS designing accessible services pages', () => {
         /wet-boew|jquery|fontawesome|class="[^"]*(?:row|col-md-6|fa-thumbs)[^"]*"/
       );
     }
+  });
+
+  test('retains development Sa11y in the GCDS shell', async () => {
+    const { html } = await readPage(
+      'en',
+      'designing-for-users-of-screen-readers'
+    );
+    expect(html).toContain('Sa11y.Lang.addI18n');
+    expect(html).toContain('sa11y@4.4.1');
   });
 });
 
