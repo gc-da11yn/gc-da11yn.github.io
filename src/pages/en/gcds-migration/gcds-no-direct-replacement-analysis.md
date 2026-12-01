@@ -49,6 +49,8 @@ The following table prioritizes patterns that need redesign decisions rather tha
 | WET footnotes | Connects references, notes, and return links | Preserve bidirectional native anchor links and descriptive accessible names without plugin JavaScript | moderate | Small | 2 |
 | Randomized splash imagery | Selects a decorative image with custom JavaScript | Use one stable responsive image or remove the imagery | minor | Small | 3 |
 
+{aria-labelledby="redesign-summary"}
+
 ## Page-Directory Overlays
 
 **Locations:** `src/_includes/partials/pageList.njk` and `src/_includes/partials/pageListTable.njk`

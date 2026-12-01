@@ -6,11 +6,12 @@ internalLinks: true
 ---
 
 <table class="wb-tables table table-striped table-hover">
+<caption>Liens utiles</caption>
 <thead>
 <tr>
-<td>Titre</td>
-<td>Description</td>
-<td>Cat&eacute;gorie</td>
+<th scope="col">Titre</th>
+<th scope="col">Description</th>
+<th scope="col">Catégorie</th>
 </tr>
 </thead>
 <tbody>

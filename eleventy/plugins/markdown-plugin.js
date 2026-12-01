@@ -154,6 +154,11 @@ class MarkdownPlugin extends EleventyBasePlugin {
       return `<img src="${src}" alt="${alt}"${title ? ` title="${title}"` : ''} loading="lazy">`;
     };
 
+    md.renderer.rules.th_open = function (tokens, idx, options, env, self) {
+      tokens[idx].attrSet('scope', 'col');
+      return self.renderToken(tokens, idx, options);
+    };
+
     this.log('Added custom markdown rules for accessibility and external links');
   }
 

@@ -38,6 +38,8 @@ toc: true
 | Custom SCSS coupled to WET | 4 files | **Medium** — must be rewritten |
 | Content pages with inline WET classes | 20+ | **Low** — gradual cleanup |
 
+{aria-labelledby="summary"}
+
 ---
 
 ## 1. CDN References
@@ -51,6 +53,8 @@ toc: true
 | 86 | `wet-boew/js/theme.min.js` | CDN JS | Remove | GCWeb theme JS — menu, search, overlay behaviors |
 | 92 | `jquery.flot.valuelabels.min.js` | CDN JS plugin | Custom chart solution | Only loaded when `js === "chart"` |
 
+{aria-labelledby="basenjk-src-includeslayoutsbasenjk"}
+
 ### head.njk (`src/_includes/partials/head.njk`)
 
 | Line | WET Dependency | Type | GCDS Replacement | Notes |
@@ -58,6 +62,8 @@ toc: true
 | 47 | FontAwesome 5.8.1 CSS | CDN CSS | GCDS icons or remove | Used for `fas fa-*` icons across templates |
 | 48 | `wet-boew/css/theme.min.css` | CDN CSS | `@cdssnc/gcds-components` CSS | Main WET/GCWeb stylesheet — all layout/utility classes depend on this |
 | 46 | `wet-boew/assets/favicon.ico` | CDN asset | GCDS/local favicon | Canada.ca favicon |
+
+{aria-labelledby="headnjk-src-includespartialsheadnjk"}
 
 ### index.html (splash page, `src/index.html`)
 
@@ -70,6 +76,8 @@ toc: true
 | 113 | `wet-boew.min.js` | CDN JS | Remove | (via canada.ca CDN) |
 | 114 | `theme.min.js` | CDN JS | Remove | (via canada.ca CDN) |
 
+{aria-labelledby="indexhtml-splash-page-srcindexhtml"}
+
 ### 404.html (`src/404.html`)
 
 | Line | WET Dependency | Type | GCDS Replacement | Notes |
@@ -78,6 +86,8 @@ toc: true
 | 17 | `GCWeb/css/theme-srv.css` | CDN CSS | GCDS CSS | Server-error variant of GCWeb theme |
 | 25 | `GCWeb/assets/sig-blk-en.svg` | CDN asset | `<gcds-signature>` | Government of Canada signature image |
 | 31 | `GCWeb/assets/wmms-blk.svg` | CDN asset | `<gcds-signature>` | Symbol of the Government of Canada |
+
+{aria-labelledby="404html-src404html"}
 
 ---
 
@@ -97,6 +107,8 @@ toc: true
 | `header.njk` L24-27 | `wb-srch-qry`, `wb-srch-q`, `wb-srch-sub` | WET search IDs/classes | `<gcds-search>` | Canada.ca search form integration |
 | `office-toc.njk` L33 | `wb-eqht-grd` | WET plugin | CSS Grid / Flexbox | Equal-height grid for office document navigation |
 | `updatesMain.njk` L18 | `wb-eqht-grd` | WET plugin | CSS Grid / Flexbox | Equal-height grid for recent updates |
+
+{aria-labelledby="2-wet-plugin-markers-js-dependent-wb-classesdata-attributes"}
 
 ---
 
@@ -122,6 +134,8 @@ toc: true
 | `download.njk` L5 | `gc-dwnld-lnk`, `gc-dwnld`, `gc-dwnld-img`, `gc-dwnld-txt`, `gc-dwnld-info` | GCWeb classes | Custom download component | GCWeb download block pattern |
 | `updatesMain.njk` L4 | `provisional` | GCWeb modifier | Remove | GCWeb provisional feature flag |
 | `office-toc.njk` L31 | `gc-stp-stp` | GCWeb class | GCDS stepper or tabs | Office document step navigation |
+
+{aria-labelledby="3-gcweb-specific-structural-classes"}
 
 ---
 
@@ -151,6 +165,8 @@ toc: true
 | `figures.njk` | `col-lg-6` (×24 figures) | `<gcds-grid>` | ICT requirements figures |
 | **main/ landing pages** (46 files) | `row`, `col-md-6`, `gc-drmt`, `gc-srvinfo` | `<gcds-card>` + `<gcds-grid>` | Bilingual doormat landing pages (EN+FR mirrors) |
 
+{aria-labelledby="4-bootstrap-3-grid-usage"}
+
 ---
 
 ## 5. Bootstrap 3 Utilities & Components
@@ -171,6 +187,8 @@ toc: true
 | `pageList.njk` | `checkbox` | BS3 form | `<gcds-checkbox>` | Filter checkboxes |
 | `base.njk`, `contribute.njk` | `list-inline`, `list-unstyled` | BS3 list | Native CSS | List styling utilities |
 
+{aria-labelledby="5-bootstrap-3-utilities-components"}
+
 ---
 
 ## 6. WET Utility Classes (from `theme.min.css`)
@@ -183,6 +201,8 @@ toc: true
 | `text-right`, `text-center`, `text-uppercase` | header, lang, index, contribute | ~8 instances | CSS text-align | Text alignment |
 | `colcount-sm-2`, `colcount-md-3` | `footer.njk` | 2 instances | CSS `column-count` | Multi-column layout |
 | `list-col-xs-1`, `list-col-sm-2`, `list-col-md-3` | `footer.njk` | 1 instance | CSS `column-count` | Responsive multi-column lists |
+
+{aria-labelledby="6-wet-utility-classes-from-thememincss"}
 
 ---
 
@@ -199,6 +219,9 @@ toc: true
 | `pageListTable.njk` | `fas fa-download` | GCDS icon or inline SVG | CSV download button |
 | **main/ landing pages** (46 files) | `fas fa-external-link-square-alt` | GCDS icon or inline SVG | External link indicators in doormat links |
 | **Content pages** (various `.md`) | `fas fa-external-link-square-alt` | Inline SVG or remove | Embedded in markdown content |
+
+{aria-labelledby="7-fontawesome-5-usage"}
+
 {% endraw %}
 
 ---
@@ -213,11 +236,15 @@ toc: true
 | 46-55 | `.well.header-rwd a` color overrides | Must rewrite with GCDS banner approach | White link colors for dark banner |
 | 58-72 | `.splash .sp-hb` sizing | Must rewrite for GCDS splash | Splash page hero box widths |
 
+{aria-labelledby="src-scsscustomscss"}
+
 ### `src/_scss/banner.scss`
 
 | Lines | WET Coupling | GCDS Impact | Notes |
 |---|---|---|---|
 | 4-23 | `.bg-gctheme.well.header-rwd` | Must rewrite entirely | Depends on `.well` (BS3) + custom theme color |
+
+{aria-labelledby="src-scssbannerscss"}
 
 ### `src/_scss/contribute.scss`
 
@@ -225,11 +252,15 @@ toc: true
 |---|---|---|---|
 | 1-52 | `.contribute` block | Low coupling | Mostly custom styles, but relies on BS3 grid context (`col-md-*`) and FontAwesome (`fa-fw`) |
 
+{aria-labelledby="src-scsscontributescss"}
+
 ### `src/_scss/base.scss`
 
 | Lines | WET Coupling | GCDS Impact | Notes |
 |---|---|---|---|
 | 1-5 | `@use` imports | Orchestrator only | Imports the above three files |
+
+{aria-labelledby="src-scssbasescss"}
 
 ---
 
@@ -238,6 +269,8 @@ toc: true
 | File | Dependency | Type | Notes |
 |---|---|---|---|
 | `src/_includes/partials/sa11y.njk` L23 | `containerIgnore: '#wb-srch-q'` | Config reference | Sa11y ignores WET search input; update selector post-migration |
+
+{aria-labelledby="9-sa11ynjk-wet-reference"}
 
 ---
 
@@ -297,3 +330,5 @@ All files under `src/main/en/` and `src/main/fr/` follow an identical template p
 | **P5 — Standalone pages** | `index.html` (splash), `404.html` | Self-contained; can be migrated independently |
 | **P6 — Content cleanup** | `src/pages/**/*.md` with inline WET classes | Low priority; classes are cosmetic and content remains native HTML |
 | **P7 — SCSS** | All 4 SCSS files | Rewrite after template migration is done |
+
+{aria-labelledby="migration-priority-matrix"}
