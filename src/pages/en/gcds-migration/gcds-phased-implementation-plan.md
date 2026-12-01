@@ -593,6 +593,19 @@ The real-page content migration will use separate commits within the work packag
 
 The layout-only commit is a migration boundary, not a completion claim. Content-level dependencies that remain in following commits must stay visible in source and generated-output inventories until they are removed or explicitly justified.
 
+#### Remaining content-change inventory
+
+After the global layout binding, retain a visible inventory of source pages that still contain content-level legacy patterns. The current layout-boundary exceptions are:
+
+- **Enhanced tables:** `src/pages/en/useful-links.md` and `src/pages/fr/liens-utiles.md` retain `wb-tables` until search, sorting, pagination, and the no-JavaScript table baseline are replaced.
+- **Office 2016 and Microsoft 365 guidance:** ten English and ten French pages under `src/pages/en/ms-office/` and `src/pages/fr/ms-office/`, plus six bilingual Microsoft Office tip sheets, retain WET layout, spacing, icon, download, and office-navigation classes.
+- **Checklists and forms guidance:** the English and French PDF, web, Microsoft document, and accessible-digital-forms pages retain embedded WET presentation and interaction classes.
+- **ICT requirements and procurement guidance:** the English and French ICT requirements, procurement guide, and remediation-roadmap pages retain large raw-HTML, spacing, notice, figure, and table structures that require pattern-by-pattern review.
+- **Grouped resource and organization pages:** learning and development, statistics, department profiles, additional resources, virtual-event resources, and related bilingual pages retain WET layout utilities or icon markup.
+- **Migration documentation:** unlisted English migration documents contain literal dependency examples and may legitimately retain text describing WET identifiers; only rendered layout behavior, not historical code samples, is in scope for removal.
+
+Each subsequent commit must name the page family it changes and update this inventory by removing a completed category or narrowing the remaining exceptions. Literal documentation examples are classified separately from active page dependencies.
+
 **Definition of done:**
 
 - Every remaining content-level framework match is removed or explicitly justified.

@@ -1,7 +1,6 @@
 ---
 title: Liens utiles
 description: Cette page contient une liste de liens utiles pour le bureau d'accessibilité informatique de l'ESDC.
-layout: layouts/base.njk
 toggle: Useful Links
 internalLinks: true
 ---
