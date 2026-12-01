@@ -102,6 +102,8 @@ The following table lists the linear implementation order. Child issue numbers a
 | 15 | Cleanup | [#826](https://github.com/gc-da11yn/gc-da11yn.github.io/issues/826) Activate GCDS default layout and remove legacy runtime | critical | #825 |
 | 16 | QA/Cutover | [#827](https://github.com/gc-da11yn/gc-da11yn.github.io/issues/827) Complete full-site QA and production cutover | critical | #826 |
 
+{aria-labelledby="phase-and-dependency-summary"}
+
 Implementation remains sequential under Decision 002. Dependencies may be adjusted in the approved GitHub issue bodies only when doing so does not create concurrent feature branches or mix framework runtimes.
 
 ## Phase 0: Discovery
@@ -694,6 +696,8 @@ The following table demonstrates that each known migration area has an implement
 | Inline content utilities, layout classes, and icons | 14 |
 | Default layout, WET runtime, jQuery, FontAwesome, compatibility code | 15 |
 | Full bilingual, accessibility, functional, and release verification | 16 |
+
+{aria-labelledby="pattern-coverage"}
 
 ## Issue Creation Workflow
 

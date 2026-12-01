@@ -39,6 +39,8 @@ The following table describes the layouts and default layout assignment that con
 | `src/index.html` | Bilingual splash page | Standalone HTML; does not use an Eleventy layout | Separate shell entry point |
 | `src/404.html` | Bilingual not-found page | Standalone HTML; does not use an Eleventy layout | Separate shell entry point |
 
+{aria-labelledby="template-entry-points"}
+
 All ordinary content inherits `base.njk` through `src/src.json`. The English and French home pages explicitly select `home.njk`. A change to `base.njk` therefore affects almost every generated page, including pages rendered through `home.njk`.
 
 ## Base Layout Reuse Graph
@@ -76,6 +78,8 @@ The following table identifies templates whose migration can affect the complete
 | `partials/pagedetails.njk` | Shared date-modified region | `pagedetails`, page date | Moderate |
 | `layouts/home.njk` | Home-page content composition | `base.njk` and home partials | Serious |
 
+{aria-labelledby="shell-critical-templates"}
+
 The first migration implementation should preserve the data contracts consumed by these templates. Replacing markup and assets without changing the localized data shape keeps English and French behavior aligned and reduces the number of simultaneous changes.
 
 ## Shared Feature Partials
@@ -94,6 +98,8 @@ The following table groups reusable partials that are shared across page familie
 | Role navigation | `role-mini-toc.njk`, `role-group-sections.njk`, `role-content-coming-soon.njk` | Dedicated bilingual role templates | Migrate as one page-family unit |
 | Landing notices | `alert-landingpages.njk` | Included by English and French landing pages | Preserve as native content markup; restyle as needed |
 | Build behavior | `redirect.njk`, `sa11y.njk` | Redirect rendering and development-only testing | Keep outside visual component mapping |
+
+{aria-labelledby="shared-feature-partials"}
 
 ## Macro and Data Contracts
 
@@ -114,6 +120,8 @@ The following table lists shared data that templates consume directly.
 | `src/_data/home.js` | `home.njk` | Preserve bilingual home-section headings |
 | `src/_data/eleventyComputed.js` | `onThisPage.njk` | Preserve generated heading data |
 | `src/_data/pathPrefix.js` | Shared templates and content | Preserve prefixed internal links |
+
+{aria-labelledby="macro-and-data-contracts"}
 
 ## Content-Specific Includes and Exclusions
 

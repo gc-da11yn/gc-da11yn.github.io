@@ -47,6 +47,8 @@ The following table compares the requested delivery models and the selected hybr
 | Page-by-page production migration | Allows visible releases throughout implementation | Requires conditional layouts and assets, permits inconsistent user experiences, complicates bilingual QA, and increases WET/GCDS collision risk | Rejected |
 | Incremental integration with one production cutover | Supports focused review and rollback while production remains stable | Requires a temporary parallel shell and disciplined integration-branch maintenance | Accepted |
 
+{aria-labelledby="delivery-models-considered"}
+
 ## Architectural Constraints
 
 ### Shared Default Layout
@@ -225,6 +227,8 @@ The following table identifies delivery risks and required controls.
 | Long-lived integration branch drifts from content on `main` | moderate | Rebase from `upstream/main` before each sequential work package |
 | Content migration creates recurring conflicts | moderate | Defer content-file changes and migrate remaining inline dependencies near cutover |
 | Large final switch hides regressions | serious | Require feature previews, shell milestone review, page-family QA, and a documented rollback point |
+
+{aria-labelledby="risks-and-mitigations"}
 
 ## Consequences
 

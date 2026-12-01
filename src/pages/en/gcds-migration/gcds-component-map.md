@@ -74,6 +74,8 @@ The following table maps high-usage shared patterns to implementation targets. B
 | **Splash image randomizer** | `index.html` | Static presentation or separately justified custom script | No equivalent | Prefer removal; if retained, ensure full operation without JavaScript and prevent layout shift | Standalone pages |
 | **Standalone splash and not-found shells** | `index.html`, `404.html` | Composed GCDS signature, container, grid, link, and footer patterns | Composed | These pages bypass Eleventy layouts and need independent bilingual, keyboard, and no-JavaScript validation | Standalone pages |
 
+{aria-labelledby="component-mapping-matrix"}
+
 ## Explicit Gaps and Redesign Inputs
 
 The following WET behaviors have no current one-to-one GCDS replacement:
