@@ -581,6 +581,18 @@ The splash and not-found pages must be independently ready for the final runtime
 
 **Risk:** `serious`
 
+#### Content migration commit sequence
+
+The real-page content migration will use separate commits within the work package so review history remains attributable:
+
+1. Apply the GCDS content layout through the English, French, and About-page directory data files, and remove the remaining explicit WET layout overrides.
+2. Migrate repeated content patterns in focused English/French commits, beginning with Do and Don't grids and icons.
+3. Keep specialized behavior such as Office navigation, downloads, footnotes, filtering, tables, charts, and directory enhancements in separate commits or follow-up pull requests.
+4. Add or update focused Jest and Playwright coverage in the same commit as each migrated pattern.
+5. Record every site-owned CSS, icon, or JavaScript decision in `gcds-customization-log.md`.
+
+The layout-only commit is a migration boundary, not a completion claim. Content-level dependencies that remain in following commits must stay visible in source and generated-output inventories until they are removed or explicitly justified.
+
 **Definition of done:**
 
 - Every remaining content-level framework match is removed or explicitly justified.
