@@ -14,7 +14,7 @@
 #   - ELEVENTY_ENV is 'dev', 'development', or 'local'
 #   - --local flag is passed: npm run cms:config -- --local
 #
-# Generated: 2026-11-30T19:50:22.938Z
+# Generated: 2026-12-01T12:36:42.565Z
 # Environment: production
 # Local backend: disabled
 #
