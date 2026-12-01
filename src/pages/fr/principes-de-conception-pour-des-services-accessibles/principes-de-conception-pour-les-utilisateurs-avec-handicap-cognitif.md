@@ -12,10 +12,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 
 - <a href="{{ pathPrefix }}/docs/posters/Cognitif-fr_2023.pdf" download>Principes de conception pour les utilisateurs avec handicap cognitif (<abbr lang="en" title="Portable Document Format">PDF</abbr>, 67 <abbr title="kilo-octet">ko</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> À faire
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> À faire
 
 - Permettre aux utilisateurs de contrôler le contraste et les couleurs sur l'écran
 - Aligner les textes sur la marge gauche, gardez une disposition cohérente et utilisez une police sans empattements à 12 Pts
@@ -24,10 +24,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Utiliser des couleurs simples et utilisez du papier de couleur comme le jaune ou le rose
 - Utiliser des supports audio et vidéo pour interagir avec les utilisateurs
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Chose à ne pas faire
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Chose à ne pas faire
 
 - Surcharger les utilisateurs avec trop d'informations en même temps
 - Écrire de pleines pages de texte en grandes colonnes
@@ -36,5 +36,5 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Utiliser des couleurs vives et contrastantes; évitez de trop fortes stimulations
 - Presser les utilisateurs ou définir de courts délais pour accomplir des tâches
 
-</div>
+</section>
 </div>

@@ -12,10 +12,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 
 - <a href="{{ pathPrefix }}/docs/posters/SpectreAutisme-fr_2023.pdf" download>Concevoir pour les utilisateurs dans le spectre de l'autisme (<abbr lang="en" title="Portable Document Format">PDF</abbr>, 67 <abbr title="kilo-octet">ko</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> À faire
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> À faire
 
 - Utiliser des couleurs simples
 - Écrire dans un langage clair
@@ -23,10 +23,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Créer des boutons descriptifs
 - Construire des mises en pages simples et cohérentes
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Chose à ne pas faire
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Chose à ne pas faire
 
 - Utiliser des couleurs vives et contrastées
 - Utiliser des figures de style et des expressions imagées
@@ -34,5 +34,5 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Mettre en place des boutons qui ne précisent pas l’action à effectuer
 - Concevoir des mises en pages complexes et surchargées
 
-</div>
+</section>
 </div>

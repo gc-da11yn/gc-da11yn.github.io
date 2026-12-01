@@ -87,6 +87,31 @@ body:has(gcds-header:defined) .gcds-skip-link {
   margin-inline-start: 1.5rem;
 }
 
+.gcds-do-dont-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  margin-block: 1.5rem;
+}
+
+.gcds-do-dont-grid > section {
+  min-width: 0;
+}
+
+.gcds-do-dont-grid h2 {
+  margin-block-start: 0;
+}
+
+.gcds-do-dont-grid gcds-icon {
+  margin-inline-end: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .gcds-do-dont-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 gcds-footer:not(:defined) {
   display: none;
 }

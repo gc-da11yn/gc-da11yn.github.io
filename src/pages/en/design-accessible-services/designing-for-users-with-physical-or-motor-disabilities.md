@@ -12,10 +12,10 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 
 - <a href="{{ pathPrefix }}/docs/posters/MotorPhysical-en_2023.pdf" download>Designing for users with physical or motor disabilities (<abbr title="Portable Document Format">PDF</abbr>, 47 <abbr title="KiloByte">KB</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> Do
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> Do
 
 - Make large clickable actions
 - Give clickable elements space
@@ -23,10 +23,10 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 - Design with mobile and touchscreen in mind
 - Provide shortcuts
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Don't
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Don't
 
 - Demand precision
 - Bunch interactions together
@@ -34,5 +34,5 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 - Have short time out windows
 - Tire users with lots of typing and scrolling
 
-</div>
+</section>
 </div>

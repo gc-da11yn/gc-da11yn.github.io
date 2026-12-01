@@ -12,10 +12,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 
 - <a href="{{ pathPrefix }}/docs/posters/MoteurPhysique-fr_2023.pdf" download>Concevoir pour les utilisateurs avec un handicap physique ou moteur (<abbr lang="en" title="Portable Document Format">PDF</abbr>, 50 <abbr title="kilo-octet">ko</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> À faire
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> À faire
 
 - Réaliser de larges zones d’action cliquables
 - Donner de l’espace aux éléments cliquables
@@ -23,10 +23,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Concevoir pour les téléphones portables et autres écrans tactiles
 - Fournir des raccourcis
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Chose à ne pas faire
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Chose à ne pas faire
 
 - Exiger de la précision
 - Mélanger les interactions
@@ -34,5 +34,5 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Imposer des temps limites
 - Fatiguer les utilisateurs avec de nombreuses demandes
 
-</div>
+</section>
 </div>

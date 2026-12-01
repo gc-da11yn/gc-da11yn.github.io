@@ -12,10 +12,10 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 
 - <a href="{{ pathPrefix }}/docs/posters/Cognitive-en_2023.pdf" download>Design principles for users with cognitive disabilities (<abbr title="Portable Document Format">PDF</abbr>, 74 <abbr title="KiloByte">KB</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> Do
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> Do
 
 - Let users have control of the contrast and colours on the screen
 - Align text to the left, keep a consistent layout and use a sans-serif font at a min 12pt
@@ -24,10 +24,10 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 - Use simple colours and coloured paper like yellow or pink
 - Use multi-modal materials like audio and video
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Don't
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Don't
 
 - Overload the user with too much info at once
 - Write large walls of complex text
@@ -36,5 +36,5 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 - Use bright and contrasting colours stimulation overload
 - Rush users or set short time limits to complete tasks
 
-</div>
+</section>
 </div>

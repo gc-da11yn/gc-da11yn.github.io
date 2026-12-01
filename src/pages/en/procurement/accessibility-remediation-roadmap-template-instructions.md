@@ -1,7 +1,6 @@
 ---
 title: Accessibility Remediation Roadmap template
 description: This Accessibility Remediation Roadmap template is designed primarily for use in procurements or projects where accessibility conformance is required to be reached over time. The template outlines the essential information the Government of Canada would expect in an Accessibility Remediation Roadmap to understand and address deficiencies listed in an Accessibility Conformance Report (ACR).
-layout: layouts/base.njk
 toggle: Le modèle de feuille de route pour la correction des problèmes d’accessibilité
 toc: true
 subject:

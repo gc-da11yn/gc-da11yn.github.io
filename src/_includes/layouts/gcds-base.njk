@@ -43,5 +43,8 @@
       </gcds-grid>
     </gcds-container>
     {% include "partials/gcds-footer.njk" %}
+    {% if settings.env == "dev" or settings.env == "local" %}
+      {% include "partials/sa11y.njk" %}
+    {% endif %}
   </body>
 </html>
