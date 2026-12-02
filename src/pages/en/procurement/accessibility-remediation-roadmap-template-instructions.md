@@ -1,7 +1,6 @@
 ---
 title: Accessibility Remediation Roadmap template
 description: This Accessibility Remediation Roadmap template is designed primarily for use in procurements or projects where accessibility conformance is required to be reached over time. The template outlines the essential information the Government of Canada would expect in an Accessibility Remediation Roadmap to understand and address deficiencies listed in an Accessibility Conformance Report (ACR).
-layout: layouts/base.njk
 toggle: Le modèle de feuille de route pour la correction des problèmes d’accessibilité
 toc: true
 subject:
@@ -120,11 +119,11 @@ The intention for this section is to clearly communicate strategies to address t
 
 #### Issue status definitions
 
-<table class="table table-bordered table-striped">
+<table class="table table-bordered table-striped" aria-label="Issue status definitions">
 <thead>
 <tr>
-<th>Status</th>
-<th>Description</th>
+<th scope="col">Status</th>
+<th scope="col">Description</th>
 </tr>
 </thead>
 <tbody>
@@ -155,12 +154,12 @@ The intention for this section is to clearly communicate strategies to address t
 
 [Action Item - If this Roadmap is going to be providing priorities to determine remediation timeframes, consider using the below definition as a starting point and adjust as needed. If the Roadmap does not use a priority rating to define timelines, then this column of the Accessibility Remediation Roadmap Details table can be removed.]
 
-<table class="table table-bordered table-striped">
+<table class="table table-bordered table-striped" aria-label="Priority definitions">
 <thead>
 <tr>
-<th>Priority</th>
-<th>Description</th>
-<th>Timeframe</th>
+<th scope="col">Priority</th>
+<th scope="col">Description</th>
+<th scope="col">Timeframe</th>
 </tr>
 </thead>
 <tbody>
@@ -204,17 +203,17 @@ The intention for this section is to clearly communicate strategies to address t
 
 ### Accessibility Remediation Roadmap details
 
-<table class="table table-bordered table-striped">
+<table class="table table-bordered table-striped" aria-label="Accessibility Remediation Roadmap details">
 <thead>
 <tr>
-<th>Related Non-conformant clause(s)</th>
-<th>Issue Title</th>
-<th>Issue Description</th>
-<th>Remediation Priority</th>
-<th>Remediation Timeline</th>
-<th>Status</th>
-<th>Remarks and Explanations</th>
-<th>Temporary Workarounds</th>
+<th scope="col">Related Non-conformant clause(s)</th>
+<th scope="col">Issue Title</th>
+<th scope="col">Issue Description</th>
+<th scope="col">Remediation Priority</th>
+<th scope="col">Remediation Timeline</th>
+<th scope="col">Status</th>
+<th scope="col">Remarks and Explanations</th>
+<th scope="col">Temporary Workarounds</th>
 </tr>
 </thead>
 <tbody>
@@ -269,13 +268,13 @@ Refer to [Annex 1 – Sample Accessibility Remediation Roadmap Details Table](#a
 
 The Vendor agrees to remediate all identified ICT accessibility deficiencies outlined in this Accessibility Remediation Roadmap by the specified deadlines. Failure to meet these deadlines may result in contractual penalties or adjustments as deemed necessary by the GC Functional Product Owner. Regular status updates must be provided, and the Vendor will ensure all updates comply with the target accessibility standard.]
 
-<table class="table table-bordered table-striped">
+<table class="table table-bordered table-striped" aria-label="Approvals and signatures">
 <thead>
 <tr>
-<th>Stakeholder Name</th>
-<th>Role</th>
-<th>Digital Signature</th>
-<th>Date</th>
+<th scope="col">Stakeholder Name</th>
+<th scope="col">Role</th>
+<th scope="col">Digital Signature</th>
+<th scope="col">Date</th>
 </tr>
 </thead>
 <tbody>
@@ -315,17 +314,17 @@ The Vendor agrees to remediate all identified ICT accessibility deficiencies out
 - The Sample Accessibility Remediation Roadmap Details Table has been prefilled with three sample issues which must be removed when you provide your Roadmap.
 - EN indicates the EN 301 549 - V3.2.1 (2021-03) clause. It is recommended to link it to the proper clause in the standard. Roadmap creators can use either the reference to the EN 301 549 - V3.2.1 (2021-03) clause (e.g. EN 9.1.4.3 Contrast (Minimum)) or the equivalent reference to the CAN/ASC - EN 301 549:2024 clause (e.g. CAN/ASC 9.1.4.3 Contrast (Minimum)).
 
-<table class="table table-bordered table-striped">
+<table class="table table-bordered table-striped" aria-label="Sample Accessibility Remediation Roadmap details">
 <thead>
 <tr>
-<th><span id="_Annex_1_–" class="anchor"></span>Related Non-conformant clause(s)</th>
-<th>Issue Title</th>
-<th>Issue Description</th>
-<th>Remediation Priority</th>
-<th>Remediation Timeline</th>
-<th>Status</th>
-<th>Remarks and Explanations</th>
-<th>Temporary Workarounds</th>
+<th scope="col"><span id="_Annex_1_–" class="anchor"></span>Related Non-conformant clause(s)</th>
+<th scope="col">Issue Title</th>
+<th scope="col">Issue Description</th>
+<th scope="col">Remediation Priority</th>
+<th scope="col">Remediation Timeline</th>
+<th scope="col">Status</th>
+<th scope="col">Remarks and Explanations</th>
+<th scope="col">Temporary Workarounds</th>
 </tr>
 </thead>
 <tbody>

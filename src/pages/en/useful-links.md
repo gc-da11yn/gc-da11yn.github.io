@@ -1,16 +1,18 @@
 ---
 title: Useful Links
 description: This page contains a list of key links for ESDC's IT Accessibility Office.
+layout: layouts/base.njk
 toggle: Liens utiles
 internalLinks: true
 ---
 
 <table class="wb-tables table table-striped table-hover">
+<caption>Useful links</caption>
 <thead>
 <tr>
-<th>Title</th>
-<th>Description</th>
-<th>Category</th>
+<th scope="col">Title</th>
+<th scope="col">Description</th>
+<th scope="col">Category</th>
 </tr>
 </thead>
 <tbody>

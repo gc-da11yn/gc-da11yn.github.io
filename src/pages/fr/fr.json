@@ -1,4 +1,5 @@
 {
 "permalink" : "{{ permalinkPrefix }}{{ locale }}/{{ title | stripTagsSlugify }}/",
-"locale" : "fr"
+"locale" : "fr",
+"layout": "layouts/gcds-base.njk"
 }

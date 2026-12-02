@@ -1,16 +1,18 @@
 ---
 title: Liens utiles
 description: Cette page contient une liste de liens utiles pour le bureau d'accessibilité informatique de l'ESDC.
+layout: layouts/base.njk
 toggle: Useful Links
 internalLinks: true
 ---
 
 <table class="wb-tables table table-striped table-hover">
+<caption>Liens utiles</caption>
 <thead>
 <tr>
-<td>Titre</td>
-<td>Description</td>
-<td>Cat&eacute;gorie</td>
+<th scope="col">Titre</th>
+<th scope="col">Description</th>
+<th scope="col">Catégorie</th>
 </tr>
 </thead>
 <tbody>

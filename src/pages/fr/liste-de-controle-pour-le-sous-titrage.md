@@ -1,5 +1,6 @@
 ---
 title: Liste de contrôle pour le sous-titrage
+layout: layouts/gcds-base.njk
 description: Pour ne rien oublier avec votre sous-titrage.
 toggle: Captioning Checklist
 subject:

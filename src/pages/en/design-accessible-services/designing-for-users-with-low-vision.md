@@ -12,10 +12,10 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 
 - <a href="{{ pathPrefix }}/docs/posters/LowVision-en_2023.pdf" download>Designing for users with low vision (<abbr title="Portable Document Format">PDF</abbr>, 43 <abbr title="KiloByte">KB</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> Do
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> Do
 
 - Use good colour contrast and a readable font size
 - Publish all information on web pages
@@ -23,10 +23,10 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 - Follow a linear, logical layout
 - Put buttons and notifications in context
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Don't
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Don't
 
 - Use low colour contrasts and small font sizes
 - Bury information in downloads
@@ -34,5 +34,5 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 - Spread content all over a page
 - Separate actions from their context
 
-</div>
+</section>
 </div>

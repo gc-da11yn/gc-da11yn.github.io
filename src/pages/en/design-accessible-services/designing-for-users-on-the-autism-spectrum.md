@@ -12,10 +12,10 @@ Printable posters(<abbr title="Portable Document Format">PDF</abbr> format):
 
 - <a href="{{ pathPrefix }}/docs/posters/AutismSpect-en_2023.pdf" download>Designing for users on the autism spectrum (<abbr title="Portable Document Format">PDF</abbr>, 47 <abbr title="KiloByte">KB</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> Do
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> Do
 
 - Use simple colours
 - Write in plain language
@@ -23,10 +23,10 @@ Printable posters(<abbr title="Portable Document Format">PDF</abbr> format):
 - Make buttons descriptive
 - Build simple and consistent layouts
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Don't
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Don't
 
 - Use bright contrasting colours
 - Use figures of speech and idioms
@@ -34,5 +34,5 @@ Printable posters(<abbr title="Portable Document Format">PDF</abbr> format):
 - Make buttons vague and unpredictable
 - Build complex and cluttered layouts
 
-</div>
+</section>
 </div>
