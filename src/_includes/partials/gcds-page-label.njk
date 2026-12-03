@@ -1,0 +1,42 @@
+{% set livePageUrl = settings.productionUrl + page.url %}
+<aside class="gcds-page-label bg-dark text-light" aria-labelledby="gcds-page-label-title">
+  <gcds-container layout="page" padding="300">
+    <p id="gcds-page-label-title" class="font-bold text-light mb-400">
+      {% if locale === "en" %}Subjects, tags and roles{% else %}Sujets, étiquettes et rôles{% endif %}
+    </p>
+    <div class="gcds-page-label__notice bg-light d-flex flex-wrap gap-200 p-400 mb-400">
+      <gcds-icon name="warning-triangle" aria-hidden="true"></gcds-icon>
+      <p>{% if locale === "en" %}This section is for development only and will not be visible on the live site.{% else %}Cette section est réservée au développement et ne sera pas visible sur le site actuel.{% endif %}</p>
+    </div>
+    <div class="d-flex flex-wrap gap-x-600 gap-y-200 mb-400">
+      <a class="link-light link-underline" href="{{ pathPrefix }}/en/gcds-migration/">{% if locale === "en" %}GCDS migration documentation{% else %}Documentation sur la migration vers le Système de design GC{% endif %}</a>
+      <a class="link-light link-underline" href="{{ livePageUrl }}">{% if locale === "en" %}View this page on the live site{% else %}Voir cette page sur le site actuel{% endif %}</a>
+    </div>
+    <gcds-grid columns="1fr" columns-tablet="1fr 1fr 1fr">
+      <div>
+        {% if subject %}
+          <p>subject:</p>
+          <ul class="list-none">{% for item in subject %}<li><span class="gcds-page-label__value">{{ item }}</span></li>{% endfor %}</ul>
+        {% else %}
+          <p>{% if locale === "en" %}There is no "subject"{% else %}Il n'y a pas de "<span lang="en">subject</span>"{% endif %}</p>
+        {% endif %}
+      </div>
+      <div>
+        {% if tags %}
+          <p>tags:</p>
+          <ul class="list-none">{% for item in tags %}<li><span class="gcds-page-label__value">{{ item }}</span></li>{% endfor %}</ul>
+        {% else %}
+          <p>{% if locale === "en" %}There are no "tags"{% else %}Il n'y a pas de "<span lang="en">tags</span>"{% endif %}</p>
+        {% endif %}
+      </div>
+      <div>
+        {% if role %}
+          <p>roles:</p>
+          <ul class="list-none">{% for item in role %}<li><span class="gcds-page-label__value">{{ item }}</span></li>{% endfor %}</ul>
+        {% else %}
+          <p>{% if locale === "en" %}There are no "roles"{% else %}Il n'y a pas de "<span lang="en">rôles</span>"{% endif %}</p>
+        {% endif %}
+      </div>
+    </gcds-grid>
+  </gcds-container>
+</aside>

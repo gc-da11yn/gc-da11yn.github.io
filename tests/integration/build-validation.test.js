@@ -9,6 +9,7 @@ const fs = require('fs').promises;
 const path = require('path');
 const { execSync } = require('child_process');
 const { JSDOM } = require('jsdom');
+const nunjucks = require('nunjucks');
 
 const gcdsMigrationDocumentSlugs = [
   'gcds-component-map',
@@ -102,9 +103,11 @@ describe('Eleventy Build Validation', () => {
         const outputPath = path.join('_site', 'en', slug, 'index.html');
         const htmlContent = await fs.readFile(outputPath, 'utf8');
 
-        expect(htmlContent).toContain('<html class="no-js" lang="en"');
+        expect(htmlContent).toContain('<html lang="en">');
         expect(htmlContent.match(/<h1\b/g)).toHaveLength(1);
-        expect(htmlContent).toContain('<nav aria-labelledby="on-this-page-heading">');
+        expect(htmlContent).toContain(
+          '<nav class="gcds-secondary-nav" aria-labelledby="on-this-page-heading">'
+        );
         expect(htmlContent).toContain('<h2 id="on-this-page-heading">On this page</h2>');
         expect(htmlContent).toContain('<span property="name">GCDS migration documentation</span>');
         expect(htmlContent).toContain('href="/en/gcds-migration/"');
@@ -121,16 +124,61 @@ describe('Eleventy Build Validation', () => {
 
     test('generates the GCDS migration documentation index', async () => {
       const htmlContent = await fs.readFile('_site/en/gcds-migration/index.html', 'utf8');
+      const files = await fs.readdir('src/pages/en/gcds-migration');
+      const documentSlugs = files
+        .filter((file) => file.endsWith('.md') && file !== 'index.md')
+        .map((file) => file.replace(/\.md$/, ''));
 
-      expect(htmlContent).toContain('<html class="no-js" lang="en"');
+      expect(htmlContent).toContain('<html lang="en">');
       expect(htmlContent.match(/<h1\b/g)).toHaveLength(1);
-      expect(htmlContent).toContain('<nav aria-labelledby="on-this-page-heading">');
-      expect(htmlContent).not.toContain('<span property="name">GCDS migration documentation</span>');
+      expect(htmlContent).toContain(
+        '<nav class="gcds-secondary-nav" aria-labelledby="on-this-page-heading">'
+      );
+      expect(htmlContent).not.toContain(
+        '<gcds-breadcrumbs-item href="/en/gcds-migration/">'
+      );
 
       for (const slug of gcdsMigrationDocumentSlugs) {
         expect(htmlContent).toContain(`href="/en/${slug}/"`);
       }
+      for (const slug of documentSlugs) {
+        expect(htmlContent).toContain(`href="/en/${slug}/"`);
+      }
     });
+
+    test.each(['en', 'fr'])(
+      'renders %s GCDS development page metadata links',
+      (locale) => {
+        const environment = nunjucks.configure('src/_includes');
+        const route = locale === 'en'
+          ? '/en/useful-links/'
+          : '/fr/liens-utiles/';
+        const htmlContent = environment.render(
+          'partials/gcds-page-label.njk',
+          {
+            locale,
+            page: { url: route },
+            pathPrefix: '/toolkit',
+            settings: {
+              productionUrl: 'https://a11y.canada.ca'
+            },
+            subject: ['resourcesAndTools'],
+            tags: ['learning'],
+            role: ['contentAuthoring']
+          }
+        );
+        const document = new JSDOM(htmlContent).window.document;
+        const links = [...document.querySelectorAll('a')].map((link) =>
+          link.getAttribute('href')
+        );
+
+        expect(links).toContain('/toolkit/en/gcds-migration/');
+        expect(links).toContain(
+          `https://a11y.canada.ca${route}`
+        );
+        expect(document.querySelector('h2')).toBeNull();
+      }
+    );
 
     test.each([
       ['en', 'fr', 'Français'],
