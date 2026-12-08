@@ -59,6 +59,31 @@ describe('content table accessibility', () => {
       ]);
     }
   );
+
+  test('enhances Useful Links from a complete GCDS table baseline', async () => {
+    for (const locale of ['en', 'fr']) {
+      const route = locale === 'en' ? 'useful-links' : 'liens-utiles';
+      const html = await fs.readFile(
+        path.join('_site', locale, route, 'index.html'),
+        'utf8'
+      );
+      const document = new JSDOM(html).window.document;
+      const table = document.querySelector('#useful-links-table');
+
+      expect(html).not.toContain('/js/useful-links-table.js');
+      expect(document.querySelector('gcds-table.gcds-table-component'))
+        .not.toBeNull();
+      expect(document.querySelector('link[href*="wet-boew"]')).toBeNull();
+      expect(document.querySelector('script[src*="jquery"]')).toBeNull();
+      expect(document.querySelector('link[href*="fontawesome"]')).toBeNull();
+      expect(table.tBodies[0].rows).toHaveLength(32);
+      expect(table.querySelectorAll('tbody a')).toHaveLength(32);
+      expect(table.getAttribute('aria-describedby')).toBe('useful-links-table-count');
+      expect(table.caption.id).toBe('useful-links-table-caption');
+      expect(document.querySelectorAll('#useful-links-table')).toHaveLength(1);
+    }
+  });
+
 });
 
 async function expectAccessibleTables(locale, route, expectedCount) {
