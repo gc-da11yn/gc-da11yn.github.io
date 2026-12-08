@@ -1,0 +1,48 @@
+<div class="gcds-table-instance" data-gcds-table-instance data-table-id="{{ gcdsTableConfig.id }}">
+  <script type="application/json" data-gcds-table-data>{{ gcdsTableConfig.rows | jsonify | safe }}</script>
+  <script type="application/json" data-gcds-table-columns>{{ gcdsTableConfig.columns | jsonify | safe }}</script>
+
+  <gcds-table class="gcds-table-component" lang="{{ locale }}"{% if gcdsTableConfig.filter !== false %} filter{% endif %}{% if gcdsTableConfig.sort !== false %} sort{% endif %}{% if gcdsTableConfig.pagination !== false %} pagination pagination-size="{{ gcdsTableConfig.pageSize or 10 }}"{% endif %}>
+    <span slot="caption">{{ gcdsTableConfig.caption }}</span>
+    {% for column in gcdsTableConfig.columns %}
+      {% if column.slotted and column.hrefField %}
+        <template slot="cell:{{ column.field }}">
+          <a data-bind="{{ column.field }}" data-bind-href="{{ column.hrefField }}"></a>
+        </template>
+      {% endif %}
+    {% endfor %}
+  </gcds-table>
+
+  <div class="gcds-table-fallback" role="region" aria-labelledby="{{ gcdsTableConfig.id }}-caption" tabindex="0">
+    <table id="{{ gcdsTableConfig.id }}" aria-describedby="{{ gcdsTableConfig.id }}-count">
+      <caption id="{{ gcdsTableConfig.id }}-caption">{{ gcdsTableConfig.caption }}</caption>
+      <thead>
+        <tr>
+          {% for column in gcdsTableConfig.columns %}
+            <th scope="col">{{ column.header }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in gcdsTableConfig.rows %}
+          <tr>
+            {% for column in gcdsTableConfig.columns %}
+              {% if column.rowHeader %}
+                <th scope="row">
+                  {% if column.hrefField %}<a href="{{ row[column.hrefField] }}">{{ row[column.field] | tableText | safe }}</a>{% else %}{{ row[column.field] | tableText | safe }}{% endif %}
+                </th>
+              {% else %}
+                <td>
+                  {% if column.hrefField %}<a href="{{ row[column.hrefField] }}">{{ row[column.field] | tableText | safe }}</a>{% else %}{{ row[column.field] | tableText | safe }}{% endif %}
+                </td>
+              {% endif %}
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p id="{{ gcdsTableConfig.id }}-count">
+      {{ gcdsTableConfig.fallbackCount or "" }}
+    </p>
+  </div>
+</div>

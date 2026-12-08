@@ -308,7 +308,22 @@ class FiltersPlugin extends EleventyBasePlugin {
     eleventyConfig.addFilter('jsonify', this.memoize((obj, spaces = 2) => {
       if (obj === undefined || obj === null) return 'null';
       return JSON.stringify(obj, null, spaces);
-    }, (obj, spaces) => `${typeof obj}-${spaces}`));
+    }, (obj, spaces) => `${JSON.stringify(obj)}-${spaces}`));
+    eleventyConfig.addFilter('jsonAttribute', this.memoize((obj) => {
+      return JSON.stringify(obj)
+        .replace(/&/g, '&amp;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }));
+    eleventyConfig.addFilter('tableText', this.memoize((value) => {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/\./g, '&#46;');
+    }));
 
     // Percentage formatting
     eleventyConfig.addFilter('percentage', this.memoize((value, decimals = 1) => {
