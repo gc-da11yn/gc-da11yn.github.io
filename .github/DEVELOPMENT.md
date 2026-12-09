@@ -453,6 +453,31 @@ hasDocument:
 
 The file size and unit will automatically adapt to the current language (`locale`) set for the page.
 
+## Shared GCDS table pattern
+
+Use `src/_includes/partials/gcds-table.njk` when a page needs table enhancement for filtering, sorting, or pagination. Prefer it when replacing former `wb-tables` or `wb-tagfilter` behavior. Keep short reference, standards, and document-template tables as native HTML when enhancement adds no value.
+
+Provide a `gcdsTableConfig` object:
+
+```njk
+{% set gcdsTableConfig = {
+  "id": "example-table",
+  "caption": "Example data",
+  "columns": columns,
+  "rows": rows,
+  "pageSize": 10,
+  "filter": true,
+  "sort": true,
+  "pagination": true,
+  "fallbackCount": "Showing all records"
+} %}
+{% include "partials/gcds-table.njk" %}
+```
+
+Each column requires `field` and `header`. Optional properties are `rowHeader`, `sort`, `slotted`, and `hrefField`. The partial always renders a complete native table fallback and enhances it with `<gcds-table>` only when JavaScript is available.
+
+Set `gcdsTable: true` in page front matter to load `src/_scripts/gcds-table.js`. Page-specific controls may connect through `data-gcds-table-controls`, `data-gcds-table-status`, and `data-gcds-table-reset`. Keep required row-header columns visible and test English, French, no-JavaScript, blocked-component, keyboard, and 320 CSS pixel states.
+
 ## Language Toggle (toggle)
 
 The `toggle` frontmatter property is used to create language switching links between English and French versions of pages. This system allows users to easily navigate between language versions of the same content.
@@ -1029,6 +1054,31 @@ hasDocument:
 ```
 
 La taille et l'unité du fichier s'adapteront automatiquement à la langue actuelle (`locale`) définie pour la page.
+
+## Modèle de tableau GCDS partagé
+
+Utilisez `src/_includes/partials/gcds-table.njk` lorsqu’une page a besoin d’améliorations de tableau pour le filtrage, le tri ou la pagination. Privilégiez ce modèle pour remplacer les anciens comportements `wb-tables` ou `wb-tagfilter`. Gardez les tableaux courts de référence, les tableaux de normes et les modèles de documents en HTML natif lorsque ces améliorations n’ajoutent aucune valeur.
+
+Fournissez un objet `gcdsTableConfig` :
+
+```njk
+{% set gcdsTableConfig = {
+  "id": "example-table",
+  "caption": "Données d’exemple",
+  "columns": columns,
+  "rows": rows,
+  "pageSize": 10,
+  "filter": true,
+  "sort": true,
+  "pagination": true,
+  "fallbackCount": "Affichage de tous les enregistrements"
+} %}
+{% include "partials/gcds-table.njk" %}
+```
+
+Chaque colonne requiert `field` et `header`. Les propriétés facultatives sont `rowHeader`, `sort`, `slotted` et `hrefField`. Le modèle génère toujours un tableau natif complet de repli et ne l’améliore avec `<gcds-table>` que lorsque JavaScript est disponible.
+
+Définissez `gcdsTable: true` dans le front matter pour charger `src/_scripts/gcds-table.js`. Les contrôles propres à une page peuvent se relier au moyen de `data-gcds-table-controls`, `data-gcds-table-status` et `data-gcds-table-reset`. Gardez visibles les colonnes d’en-tête de ligne requises et testez les états anglais, français, sans JavaScript, avec composant bloqué, au clavier et à une largeur de 320 pixels CSS.
 
 ## Basculement de langue (toggle)
 

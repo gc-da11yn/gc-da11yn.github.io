@@ -4,7 +4,7 @@ description: Plain-language record of site-specific CSS and JavaScript used duri
 toc: true
 ---
 
-<!-- cspell:ignore lang-href skip-to-href workarounds -->
+<!-- cspell:ignore fieldsets lang-href skip-to-href tagfilter workarounds -->
 
 This log records site-owned CSS and JavaScript added around the GC Design System (GCDS). Its purpose is to help the implementation team explain each customization and remove it when GCDS, a native HTML pattern, or a shared toolkit pattern can replace it.
 
@@ -437,6 +437,93 @@ The twelve bilingual pages now use one `.gcds-do-dont-grid` container with two s
 ### Removal condition
 
 Remove or replace the site-owned grid rules if a documented GCDS or CSS Shortcut pattern provides the same native two-section relationship without additional JavaScript or loss of the no-JavaScript baseline. Reassess the icon choice if GCDS adds a more specific recommendation icon.
+
+## Page inventory table enhancement
+
+### Status
+
+Active
+
+### Related issue
+
+[Migrate remaining inline content dependencies #825](https://github.com/gc-da11yn/gc-da11yn.github.io/issues/825)
+
+### Files
+
+- `eleventy/plugins/collections-plugin.js`
+- `src/_includes/partials/pageListTable.njk`
+- `src/_scripts/gcds-table.js`
+- `src/_scss/gcds-foundation.scss`
+
+### GCDS option checked
+
+The page inventory uses `<gcds-table>` for filtering, sorting, and pagination. The Eleventy collection supplies one canonical localized record set for the enhanced table and native fallback. Page titles are row headers in both states. Column and page-type controls remain native HTML because GCDS table controls only manage the table renderer.
+
+### Why it is needed
+
+The previous WET inventory combined `wb-tagfilter`, `wb-tables`, modal definitions, and column controls. The GCDS table replaces table rendering, but the shared `gcds-table.js` adapter connects optional external controls to the configured `columns` and `data` properties.
+
+### What changed
+
+The inventory and Useful Links both render through `partials/gcds-table.njk`. The shared adapter keeps required row-header columns fixed, initializes every table instance, supports optional external filters, and announces the resulting count.
+
+### Accessibility impact
+
+- The native fallback exposes every record and all column headers without JavaScript.
+- Page titles are row headers in the native and enhanced states.
+- The title column cannot be hidden, so the control state matches the rendered table.
+- Definitions use native disclosure behavior rather than a modal.
+- Result counts use a polite localized live region.
+- The GCDS table supplies localized sorting and pagination controls.
+
+### Removal condition
+
+Remove the adapter if GCDS adds supported external column-selection and row-filter APIs that preserve a complete native fallback. Remove the fallback only after a verified platform guarantee that all inventory records remain available without JavaScript or component registration.
+
+## Useful Links table enhancement
+
+### Status
+
+Active
+
+### Related issue
+
+[Migrate remaining inline content dependencies #825](https://github.com/gc-da11yn/gc-da11yn.github.io/issues/825)
+
+### Files
+
+- `src/_data/usefulLinks.json`
+- `src/_scss/gcds-foundation.scss`
+- `src/pages/en/useful-links.md`
+- `src/pages/fr/liens-utiles.md`
+- `src/_includes/layouts/gcds-base.njk`
+
+### GCDS option checked
+
+The installed 1.7.1 package provides `<gcds-table>`. The source of truth remains a native `<table>` with a direct `<caption>`, scoped column headers, and all 32 data rows. Once GCDS registers, a small adapter reads that native table into the component's documented `columns` and `data` properties, then replaces the fallback. The enhanced interface uses the component's built-in filter, sort, pagination, and responsive table behavior rather than a custom ARIA grid.
+
+### Why it is needed
+
+The former `wb-tables` enhancement supplied search, sorting, and pagination for the bilingual Useful Links pages. The GCDS layout cannot load WET and GCDS assets together, and no GCDS JavaScript currently replaces those table behaviors.
+
+### What changed
+
+One bilingual JSON data source supplies both outputs. The page builds a native fallback table from the JSON and passes the same `columns` and `rows` arrays to `<gcds-table>` at build time. A slotted title-link template preserves real links in the enhanced cells. No page-specific browser adapter is required.
+
+If JavaScript is disabled or the GCDS module is blocked, all 32 links remain visible in the server-rendered fallback. CSS hides the fallback only after `<gcds-table>` is defined.
+
+### Accessibility impact
+
+- The native table, caption, links, and column headers remain available without JavaScript.
+- GCDS supplies localized search, sorting, pagination, result messaging, responsive behavior, and keyboard interaction from the supported component.
+- The native fallback retains a direct caption and scoped headers.
+- The enhanced title cells remain native links through the documented cell slot and binding contract.
+- The containing region remains named and focusable in the fallback state.
+- Tests cover English and French, JavaScript disabled, blocked enhancement, sorting, search, no-results, pagination, and 320 CSS pixel reflow.
+
+### Removal condition
+
+Remove this build-time table source when a supported GCDS or shared toolkit table enhancement provides equivalent progressive enhancement, full no-JavaScript content, localized status messages, keyboard focus behavior, and sorting/search/pagination semantics. Re-evaluate the page-size behavior if the resource count or product requirements change.
 
 ## Notice fallback visibility and presentation
 

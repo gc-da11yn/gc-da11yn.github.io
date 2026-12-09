@@ -14,6 +14,73 @@ gcds-side-nav:defined + .gcds-site-nav-fallback {
   display: none;
 }
 
+.gcds-table-component:not([data-gcds-table-ready]) {
+  display: none;
+}
+
+.gcds-table-component {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+
+.gcds-table-component[data-gcds-table-ready] + .gcds-table-fallback {
+  display: none;
+}
+
+.gcds-table-fallback {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.gcds-table-fallback table {
+  width: 100%;
+  min-width: 80rem;
+  border-collapse: collapse;
+}
+
+.page-inventory-controls,
+.page-inventory-controls fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.page-inventory-controls[hidden] {
+  display: none;
+}
+
+.page-inventory-controls {
+  margin-block: 1.5rem;
+}
+
+.page-inventory-controls fieldset {
+  flex: 1 1 30rem;
+  border: 1px solid #5c5c5c;
+  padding: 1rem;
+}
+
+.page-inventory-controls__actions {
+  flex-basis: 100%;
+}
+
+.page-inventory-controls label {
+  flex: 0 1 auto;
+}
+
+.page-inventory-definitions .gcds-page-family-section {
+  margin-block: 1rem;
+}
+
+.gcds-table-fallback th,
+.gcds-table-fallback td {
+  padding: 0.5rem;
+  border: 1px solid #5c5c5c;
+  vertical-align: top;
+}
+
 gcds-side-nav:not(:defined),
 gcds-breadcrumbs:not(:defined),
 gcds-search:not(:defined) {
@@ -49,6 +116,29 @@ gcds-search:not(:defined) {
 
 body:has(gcds-header:defined) .gcds-skip-link {
   display: none;
+}
+
+.gcds-page-label {
+  padding-block-end: 1.5rem;
+  overflow-wrap: normal;
+}
+
+.gcds-page-label__notice {
+  color: var(--gcds-text-primary);
+}
+
+.gcds-page-label__notice p {
+  margin: 0;
+}
+
+.gcds-page-label .list-none {
+  margin: 0.5rem 0 0;
+}
+
+.gcds-page-label__value {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #ffffff;
 }
 
 #main-content {
@@ -104,6 +194,23 @@ body:has(gcds-header:defined) .gcds-skip-link {
 
 .gcds-do-dont-grid gcds-icon {
   margin-inline-end: 0.5rem;
+}
+
+.gcds-table-fallback table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gcds-table-fallback caption {
+  text-align: start;
+  font-weight: 700;
+}
+
+.gcds-table-fallback th,
+.gcds-table-fallback td {
+  padding: 0.75rem;
+  border: 1px solid #5c5c5c;
+  vertical-align: top;
 }
 
 @media (min-width: 48rem) {

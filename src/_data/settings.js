@@ -4,6 +4,7 @@ module.exports = {
 	dateCreated: "2023-08-01",
 	baseUrl: "/",
 	url: "https://a11y.canada.ca/",
+	productionUrl: "https://a11y.canada.ca",
 	en: {
 		metaTitle: "Digital Accessibility Toolkit",
 	},

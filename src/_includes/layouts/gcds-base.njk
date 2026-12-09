@@ -5,9 +5,13 @@
     {% include "partials/pe-skip-link.njk" %}
     {% include "partials/gcds-header.njk" %}
 
-    <gcds-container layout="page" padding="300">
-      <gcds-grid columns="1fr"{% if not tags or 'home' not in tags %} columns-desktop="1fr 3fr"{% endif %}>
-        {% if not tags or 'home' not in tags %}
+	{% if settings.env === "local" %}
+	{% include "partials/gcds-page-label.njk" %}
+	{% endif %}
+
+    <gcds-container layout="{{ "full" if wideContent else "page" }}" padding="300">
+      <gcds-grid columns="1fr"{% if not wideContent and (not tags or 'home' not in tags) %} columns-desktop="1fr 3fr"{% endif %}>
+        {% if not wideContent and (not tags or 'home' not in tags) %}
         {% include "partials/gcds-site-nav.njk" %}
         {% endif %}
         <main id="main-content" tabindex="-1">
@@ -45,6 +49,12 @@
     {% include "partials/gcds-footer.njk" %}
     {% if settings.env == "dev" or settings.env == "local" %}
       {% include "partials/sa11y.njk" %}
+    {% endif %}
+    {% if page.url == "/" + locale + "/site-page-inventory/" or page.url == "/" + locale + "/liste-des-pages-tableau/" %}
+      <script type="module" src="{{ pathPrefix }}/js/page-inventory-table.js"></script>
+    {% endif %}
+    {% if gcdsTable %}
+      <script type="module" src="{{ pathPrefix }}/js/gcds-table.js"></script>
     {% endif %}
   </body>
 </html>
