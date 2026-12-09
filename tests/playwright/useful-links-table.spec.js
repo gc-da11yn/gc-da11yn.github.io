@@ -61,6 +61,15 @@ for (const fixture of fixtures) {
       .toBeVisible();
   });
 
+  test(`${fixture.route} identifies intranet resources`, async ({ page }) => {
+    await page.goto(fixture.route);
+    const warning = fixture.route.startsWith("/fr/")
+      ? "Lien interne"
+      : "Internal link";
+    const table = page.locator("gcds-table.gcds-table-component");
+    await expect(table).toContainText(warning);
+  });
+
   test(`${fixture.route} keeps the complete native table without JavaScript`, async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
@@ -112,6 +121,9 @@ for (const fixture of fixtures) {
     await page.goto(fixture.route);
     await expect(page.locator("#useful-links-table tbody tr")).toHaveCount(32);
     await expect(page.locator("#useful-links-table tbody a")).toHaveCount(32);
+    await expect(page.locator("#useful-links-table")).toContainText(
+      fixture.route.startsWith("/fr/") ? "Lien interne" : "Internal link"
+    );
     await expect(page.locator("gcds-table.gcds-table-component")).toBeHidden();
     await context.close();
   });

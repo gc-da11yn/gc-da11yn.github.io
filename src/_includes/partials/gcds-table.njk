@@ -7,7 +7,7 @@
     {% for column in gcdsTableConfig.columns %}
       {% if column.slotted and column.hrefField %}
         <template slot="cell:{{ column.field }}">
-          <a data-bind="{{ column.field }}" data-bind-href="{{ column.hrefField }}"></a>
+          <a data-bind-template="{{ "{" + column.field + "}{"+ column.field + "Suffix}" }}" data-bind-href="{{ column.hrefField }}"></a>
         </template>
       {% endif %}
     {% endfor %}
@@ -29,11 +29,11 @@
             {% for column in gcdsTableConfig.columns %}
               {% if column.rowHeader %}
                 <th scope="row">
-                  {% if column.hrefField %}<a href="{{ row[column.hrefField] }}">{{ row[column.field] | tableText | safe }}</a>{% else %}{{ row[column.field] | tableText | safe }}{% endif %}
+                  {% if column.hrefField %}<a href="{{ row[column.hrefField] }}">{{ row[column.field] | tableText | safe }}{{ row[column.field + "Suffix"] | tableText | safe }}</a>{% else %}{{ row[column.field] | tableText | safe }}{% endif %}
                 </th>
               {% else %}
                 <td>
-                  {% if column.hrefField %}<a href="{{ row[column.hrefField] }}">{{ row[column.field] | tableText | safe }}</a>{% else %}{{ row[column.field] | tableText | safe }}{% endif %}
+                  {% if column.hrefField %}<a href="{{ row[column.hrefField] }}">{{ row[column.field] | tableText | safe }}{{ row[column.field + "Suffix"] | tableText | safe }}</a>{% else %}{{ row[column.field] | tableText | safe }}{% endif %}
                 </td>
               {% endif %}
             {% endfor %}

@@ -20,6 +20,7 @@ async function initializeGcdsTables() {
     table.data = allRows;
 
     instance.dataset.gcdsTableReady = 'true';
+    table.dataset.gcdsTableReady = 'true';
     instance.gcdsTableState = { table, rows: allRows, columns: allColumns };
     instance.dispatchEvent(new CustomEvent('gcds-table-ready', {
       bubbles: true,

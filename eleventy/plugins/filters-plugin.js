@@ -323,7 +323,7 @@ class FiltersPlugin extends EleventyBasePlugin {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/\./g, '&#46;');
-    }));
+    }, (value) => `tableText:${String(value)}`));
 
     // Percentage formatting
     eleventyConfig.addFilter('percentage', this.memoize((value, decimals = 1) => {

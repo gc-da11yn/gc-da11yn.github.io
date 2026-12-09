@@ -150,6 +150,7 @@
       {
         "id": "18",
         "title": "General accessibility services, tools and resources listing",
+        "titleSuffix": " (Internal link)",
         "url": "https://intranet.canada.ca/wg-tg/gc-cg/accessible-communications-accessibles/str-sor-eng.asp",
         "description": "Learn about the services, tools and resources for making communications products and activities accessible.",
         "category": "Listing"
@@ -398,6 +399,7 @@
       {
         "id": "18",
         "title": "Liste des ressources, outils et services d’accessibilité générale",
+        "titleSuffix": " (Lien interne)",
         "url": "https://intranet.canada.ca/wg-tg/gc-cg/accessible-communications-accessibles/str-sor-fra.asp",
         "description": "Découvrez les services, les outils et les ressources qui permettent de créer des produits de communication et des activités accessibles.",
         "category": "Liste"
