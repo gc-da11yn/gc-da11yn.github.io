@@ -62,6 +62,10 @@ gcds-side-nav:defined + .gcds-site-nav-fallback {
   padding: 1rem;
 }
 
+.page-inventory-controls__actions {
+  flex-basis: 100%;
+}
+
 .page-inventory-controls label {
   flex: 0 1 auto;
 }

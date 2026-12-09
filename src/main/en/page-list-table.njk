@@ -1,12 +1,14 @@
 ---
 title: Site page inventory
-layout: layouts/base.njk
+layout: layouts/gcds-base.njk
 pagination:
   data: collections.all
   size: 50000
   alias: entries
 toggle: liste-des-pages-tableau
 description: List of all the pages found on the Digital Accessibility Toolkit website.
+gcdsTable: true
+wideContent: true
 ---
 
 {% include "partials/pageListTable.njk" %}

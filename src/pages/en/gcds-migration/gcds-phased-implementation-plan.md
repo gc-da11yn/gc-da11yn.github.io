@@ -4,7 +4,7 @@ description: Phased work packages, dependencies, completion criteria, and verifi
 toc: true
 ---
 
-<!-- cspell:ignore fieldsets lightbox pagedetails skipnav tagfilter unupgraded wordmark -->
+<!-- cspell:ignore fieldsets lightbox lutilisation pagedetails skipnav tagfilter unupgraded wordmark -->
 
 {% set documentDetails %}
 
@@ -598,7 +598,7 @@ The layout-only commit is a migration boundary, not a completion claim. Content-
 After the global layout binding, retain a visible inventory of source pages that still contain content-level legacy patterns. The current layout-boundary exceptions are:
 
 - **Enhanced tables:** `src/pages/en/useful-links.md` and `src/pages/fr/liens-utiles.md` retain `wb-tables` until search, sorting, pagination, and the no-JavaScript table baseline are replaced.
-- **Page-directory controls:** `src/main/en/page-list.njk`, `src/main/fr/liste-des-pages.njk`, `src/main/en/page-list-table.njk`, and `src/main/fr/liste-des-pages-tableau.njk` explicitly retain `layouts/base.njk` because their filtering, result-count, sorting, pagination, and column-visibility controls still depend on WET.
+- **Page-directory controls:** `src/main/en/page-list.njk` and `src/main/fr/liste-des-pages.njk` retain `layouts/base.njk` while the inventory-table routes have migrated to GCDS filtering, sorting, pagination, column selection, native definitions, and a complete native fallback.
 - **Analytics charts:** the English and French overview and data-view routes under `src/main/*/about-us/website-usage-analytics/` and `src/main/*/a-propos-de-nous/analytique-de-lutilisation-du-site-web/` explicitly retain `layouts/base.njk` until the `wb-charts` visualization has an equivalent replacement.
 - **Office 2016 and Microsoft 365 guidance:** ten English and ten French pages under `src/pages/en/ms-office/` and `src/pages/fr/ms-office/`, plus six bilingual Microsoft Office tip sheets, retain WET layout, spacing, icon, download, and office-navigation classes.
 - **Checklists and forms guidance:** the English and French PDF, web, Microsoft document, and accessible-digital-forms pages retain embedded WET presentation and interaction classes.

@@ -41,8 +41,55 @@ class CollectionsPlugin extends EleventyBasePlugin {
     this.configureTaggedCollections(eleventyConfig);
     this.configureResourceCollections(eleventyConfig);
     this.configureBooleanCollections(eleventyConfig);
+    this.configurePageInventoryCollection(eleventyConfig);
 
     this.log('Custom collections configured with caching and performance optimization');
+  }
+
+  configurePageInventoryCollection(eleventyConfig) {
+    eleventyConfig.addCollection('pageInventory', (collectionApi) => {
+      const inventory = { en: [], fr: [] };
+
+      for (const entry of collectionApi.getAll()) {
+        const locale = entry.data.locale;
+        if (!inventory[locale] || entry.data.redirect || entry.inputPath.endsWith('.csv.njk')) {
+          continue;
+        }
+
+        const roles = entry.data.role
+          ? (Array.isArray(entry.data.role) ? entry.data.role : [entry.data.role])
+          : [];
+        const sourceFile = entry.inputPath.replace('./', '/');
+
+        inventory[locale].push({
+          id: entry.inputPath,
+          title: stripHtml(entry.data.title || '').result,
+          url: entry.url,
+          tags: entry.data.tags || [],
+          subjects: Array.isArray(entry.data.subject)
+            ? entry.data.subject
+            : [entry.data.subject].filter(Boolean),
+          roles,
+          layout: entry.data.layout || '',
+          modified: entry.date,
+          created: entry.data.gitCreated,
+          contentType: entry.inputPath.includes('/main/')
+            ? (locale === 'en' ? 'Landing Page' : 'Page d’atterrissage')
+            : entry.inputPath.includes('/pages/')
+              ? (locale === 'en' ? 'Content Page' : 'Page de contenu')
+              : entry.inputPath.includes('/links/')
+                ? (locale === 'en' ? 'Link' : 'Lien')
+                : 'Page',
+          sourceFile,
+          repositoryUrl: `https://github.com/gc-da11yn/gc-da11yn.github.io/tree/main${sourceFile}`,
+          pageKind: entry.inputPath.includes('/main/') ? 'landing' : 'content'
+        });
+      }
+
+      inventory.en.sort((a, b) => a.title.localeCompare(b.title, 'en'));
+      inventory.fr.sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+      return inventory;
+    });
   }
 
   /**

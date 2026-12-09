@@ -3,7 +3,7 @@
   <script type="application/json" data-gcds-table-columns>{{ gcdsTableConfig.columns | jsonify | safe }}</script>
 
   <gcds-table class="gcds-table-component" lang="{{ locale }}"{% if gcdsTableConfig.filter !== false %} filter{% endif %}{% if gcdsTableConfig.sort !== false %} sort{% endif %}{% if gcdsTableConfig.pagination !== false %} pagination pagination-size="{{ gcdsTableConfig.pageSize or 10 }}"{% endif %}>
-    <span slot="caption">{{ gcdsTableConfig.caption }}</span>
+    <span slot="caption"{% if gcdsTableConfig.hideCaption %} class="gcds-sr-only"{% endif %}>{{ gcdsTableConfig.caption }}</span>
     {% for column in gcdsTableConfig.columns %}
       {% if column.slotted and column.hrefField %}
         <template slot="cell:{{ column.field }}">
@@ -15,7 +15,7 @@
 
   <div class="gcds-table-fallback" role="region" aria-labelledby="{{ gcdsTableConfig.id }}-caption" tabindex="0">
     <table id="{{ gcdsTableConfig.id }}" aria-describedby="{{ gcdsTableConfig.id }}-count">
-      <caption id="{{ gcdsTableConfig.id }}-caption">{{ gcdsTableConfig.caption }}</caption>
+      <caption id="{{ gcdsTableConfig.id }}-caption"{% if gcdsTableConfig.hideCaption %} class="gcds-sr-only"{% endif %}>{{ gcdsTableConfig.caption }}</caption>
       <thead>
         <tr>
           {% for column in gcdsTableConfig.columns %}

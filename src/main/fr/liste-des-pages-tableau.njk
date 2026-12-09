@@ -1,12 +1,14 @@
 ---
 title: Liste des pages tableau
-layout: layouts/base.njk
+layout: layouts/gcds-base.njk
 pagination:
   data: collections.all
   size: 50000
   alias: entries
 toggle: site-page-inventory
 description: Liste de toutes les pages du site Web du Boîte à outils de l'accessibilité numérique.
+gcdsTable: true
+wideContent: true
 ---
 
 {% include "partials/pageListTable.njk" %}

@@ -19,7 +19,12 @@ async function initializeGcdsTables() {
     table.columns = allColumns;
     table.data = allRows;
 
-    if (controls) initializeControls(tableId, controls, table, allRows, allColumns);
+    instance.dataset.gcdsTableReady = 'true';
+    instance.gcdsTableState = { table, rows: allRows, columns: allColumns };
+    instance.dispatchEvent(new CustomEvent('gcds-table-ready', {
+      bubbles: true,
+      detail: { table, rows: allRows, columns: allColumns }
+    }));
   }
 }
 
@@ -32,46 +37,6 @@ function normalizeRow(row) {
         ? value.slice(0, 10)
         : value ?? ''
   ]));
-}
-
-function initializeControls(tableId, controls, table, allRows, allColumns) {
-  const status = document.querySelector(`[data-gcds-table-status="${tableId}"]`);
-  const reset = controls.querySelector('[data-gcds-table-reset]');
-  const locale = document.documentElement.lang === 'fr' ? 'fr' : 'en';
-  const message = locale === 'fr'
-    ? (count) => `${count} lignes affichées`
-    : (count) => `Showing ${count} rows`;
-
-  controls.hidden = false;
-  update();
-  controls.addEventListener('change', update);
-  reset?.addEventListener('click', () => {
-    for (const checkbox of controls.querySelectorAll('input[type="checkbox"]')) {
-      checkbox.checked = true;
-    }
-    update();
-  });
-
-  function update() {
-    const visibleColumns = new Set(
-      [...controls.querySelectorAll('[name="columns"]:checked')].map((input) => input.value)
-    );
-    let rows = allRows;
-
-    for (const group of controls.querySelectorAll('[data-filter-field]')) {
-      const field = group.dataset.filterField;
-      const allowed = new Set(
-        [...group.querySelectorAll('input:checked')].map((input) => input.value)
-      );
-      rows = rows.filter((row) => allowed.has(row[field]));
-    }
-
-    table.columns = allColumns.filter((column) =>
-      column.rowHeader || visibleColumns.has(column.field)
-    );
-    table.data = rows;
-    if (status) status.textContent = message(rows.length);
-  }
 }
 
 initializeGcdsTables();
