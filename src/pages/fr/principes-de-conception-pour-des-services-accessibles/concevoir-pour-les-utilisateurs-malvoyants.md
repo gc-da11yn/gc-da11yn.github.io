@@ -12,10 +12,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 
 - <a href="{{ pathPrefix }}/docs/posters/Malvoyants-fr_2023.pdf" download>Concevoir pour les utilisateurs malvoyants (<abbr lang="en" title="Portable Document Format">PDF</abbr>, 45 <abbr title="kilo-octet">ko</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> À faire
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> À faire
 
 - Utiliser de bons contrastes de couleurs et une taille de police lisible
 - Publier toute l’information dans les pages web
@@ -23,10 +23,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Établir une mise en page linéaire et logique
 - Mettre les boutons et les notifications en contexte
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Chose à ne pas faire
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Chose à ne pas faire
 
 - Utiliser des contrastes de couleurs faibles et des polices de petite taille
 - Ensevelir l’information dans le contenu téléchargé
@@ -34,5 +34,5 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Répartir le contenu sur toute la page
 - Séparer les actions de leurs contextes
 
-</div>
+</section>
 </div>

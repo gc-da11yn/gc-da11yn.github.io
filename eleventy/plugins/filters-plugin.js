@@ -96,6 +96,13 @@ class FiltersPlugin extends EleventyBasePlugin {
       return DateTime.fromJSDate(new Date(date)).toFormat(format);
     }, (date, format) => `${date}-${format}`));
 
+    eleventyConfig.addFilter('localizedDate', this.memoize((date, locale) => {
+      if (!date) return '';
+      return DateTime.fromJSDate(new Date(date), { zone: 'utc' })
+        .setLocale(locale)
+        .toLocaleString(DateTime.DATE_FULL);
+    }, (date, locale) => `${date}-${locale}`));
+
     // Format year-month for analytics
     eleventyConfig.addFilter('formatYearMonth', this.memoize((dateStr) => {
       if (!dateStr) return '';
@@ -301,7 +308,22 @@ class FiltersPlugin extends EleventyBasePlugin {
     eleventyConfig.addFilter('jsonify', this.memoize((obj, spaces = 2) => {
       if (obj === undefined || obj === null) return 'null';
       return JSON.stringify(obj, null, spaces);
-    }, (obj, spaces) => `${typeof obj}-${spaces}`));
+    }, (obj, spaces) => `${JSON.stringify(obj)}-${spaces}`));
+    eleventyConfig.addFilter('jsonAttribute', this.memoize((obj) => {
+      return JSON.stringify(obj)
+        .replace(/&/g, '&amp;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }));
+    eleventyConfig.addFilter('tableText', this.memoize((value) => {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/\./g, '&#46;');
+    }, (value) => `tableText:${String(value)}`));
 
     // Percentage formatting
     eleventyConfig.addFilter('percentage', this.memoize((value, decimals = 1) => {

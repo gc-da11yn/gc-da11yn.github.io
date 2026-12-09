@@ -12,10 +12,10 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 
 - <a href="{{ pathPrefix }}/docs/posters/ScreenReader-en_2023.pdf" download>Designing for users of screen readers (<abbr title="Portable Document Format">PDF</abbr>, 51 <abbr title="KiloByte">KB</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> Do
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> Do
 
 - Describe images and provide transcripts for video
 - Follow a linear logical layout
@@ -23,10 +23,10 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 - Build for keyboard use only
 - Write descriptive links and headings
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Don't
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Don't
 
 - Only show information in an image or video
 - Spread content all over a page
@@ -34,5 +34,5 @@ Printable posters (<abbr title="Portable Document Format">PDF</abbr> format):
 - Force mouse or screen use
 - Write uninformative links and headings
 
-</div>
+</section>
 </div>

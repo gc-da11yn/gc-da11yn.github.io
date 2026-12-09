@@ -1,0 +1,500 @@
+{
+  "en": {
+    "caption": "Useful links",
+    "columns": [
+      {
+        "field": "title",
+        "header": "Title",
+        "slotted": true,
+        "hrefField": "url",
+        "sort": true
+      },
+      {
+        "field": "description",
+        "header": "Description",
+        "sort": true
+      },
+      {
+        "field": "category",
+        "header": "Category",
+        "sort": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "0",
+        "title": "Part of a Whole",
+        "url": "https://incl.ca/archives/",
+        "description": "Nicolas Steenhout writes about accessibility.",
+        "category": "Learning"
+      },
+      {
+        "id": "1",
+        "title": "Which Video Conferencing Tools Are Most Accessible?",
+        "url": "https://www.smashingmagazine.com/2020/06/accessible-video-conferencing-tools/",
+        "description": "In this article, Claudio Luis Vera explains what to keep in mind when choosing between video conferencing tools to benefit everyone on your team — including those with disabilities.",
+        "category": "Learning"
+      },
+      {
+        "id": "2",
+        "title": "Accessibility Best Practices",
+        "url": "https://blog.timroesner.com/accessibility-best-practices",
+        "description": "Accessibility is an important corner stone of iOS development. It enables all people to use your apps, no matter their abilities. Fortunately UIKit offers many APIs, which allow Developers to offer support for system technologies within their apps.",
+        "category": "Development"
+      },
+      {
+        "id": "3",
+        "title": "Centrally Deployed Templates Solution (CDTS)",
+        "url": "https://cenw-wscoe.github.io/sgdc-cdts/docs/index-en.html",
+        "description": "The purpose of the CDTS is essentially to deliver the presentation layer of the Canada.ca theme or Intranet.canada.ca theme to web assets.",
+        "category": "Development"
+      },
+      {
+        "id": "4",
+        "title": "Web Experience Toolkit (WET)",
+        "url": "https://wet-boew.github.io/v4.0-ci/index-en.html",
+        "description": "An award-winning front-end framework for building websites that are accessible, usable, interoperable, mobile friendly and multilingual",
+        "category": "Development"
+      },
+      {
+        "id": "5",
+        "title": "Canada.ca Content Style Guide",
+        "url": "https://www.canada.ca/en/treasury-board-secretariat/services/government-communications/canada-content-style-guide.html",
+        "description": "These are the rules to create web content that can be easily found, understood and used. They are based on writing principles and techniques that help make web content clear and adapted to the needs of all people.",
+        "category": "Development"
+      },
+      {
+        "id": "6",
+        "title": "Canada.ca Content and Information Architecture Specification",
+        "url": "https://www.canada.ca/en/treasury-board-secretariat/services/government-communications/canada-content-information-architecture-specification.html",
+        "description": "The Canada.ca design system provides user-tested templates, patterns and design principles. The system allows designers and developers to create a more usable, consistent and trustworthy online experience for people who access Government of Canada digital services.",
+        "category": "Development"
+      },
+      {
+        "id": "7",
+        "title": "A11Y Style Guide",
+        "url": "https://a11y-style-guide.com/style-guide/",
+        "description": "This application is a living style guide or pattern library, generated from KSS documented styles...with an accessibility twist.",
+        "category": "Style guide"
+      },
+      {
+        "id": "8",
+        "title": "Asking users for dates",
+        "url": "https://design-system.service.gov.uk/patterns/dates/",
+        "description": "Follow this pattern whenever you need users to provide or select a date as part of your service.",
+        "category": "Development"
+      },
+      {
+        "id": "9",
+        "title": "Web accessibility for Canada.ca (CSPS - T716)",
+        "url": "https://t716.bitbucket.io/index-en.html",
+        "description": "This course outlines federal standards and guidelines on web accessibility and emphasizes the requirements, roles and responsibilities for compliance with this standard. Participants will learn how to assess and apply WCAG 2.0 in a consistent manner throughout the Canada.ca web pages under the Web Renewal Initiative.",
+        "category": "Learning"
+      },
+      {
+        "id": "10",
+        "title": "18F Accessibility Guide",
+        "url": "https://accessibility.18f.gov/",
+        "description": "Accessibility guide developed by the US Government.",
+        "category": "Development"
+      },
+      {
+        "id": "11",
+        "title": "Nutrition Cards for Accessible Components",
+        "url": "https://davatron5000.github.io/a11y-nutrition-cards/",
+        "description": "A11Y Nutrition Cards is an attempt to digest and simplify the accessibility expectations when it comes to component authoring.",
+        "category": "Development"
+      },
+      {
+        "id": "12",
+        "title": "The A11Y Project",
+        "url": "https://www.a11yproject.com/",
+        "description": "The A11Y Project is a community-driven effort to make digital accessibility easier.",
+        "category": "Style guide"
+      },
+      {
+        "id": "13",
+        "title": "CDS Accessibility Handbook",
+        "url": "https://digital.canada.ca/a11y/",
+        "description": "The Canadian Digital Service is committed to building accessible and inclusive services. Building accessible services means meeting the needs of as many people as possible.",
+        "category": "Learning"
+      },
+      {
+        "id": "14",
+        "title": "International Association of Accessibility Professionals",
+        "url": "https://www.accessibilityassociation.org/",
+        "description": "Accessibility professionals from around the world come together to define, promote and improve the accessibility profession through networking, education and certification.",
+        "category": "Learning"
+      },
+      {
+        "id": "15",
+        "title": "Guide to Planning Inclusive Meetings",
+        "url": "https://www.canada.ca/en/employment-social-development/programs/disability/arc/inclusive-meetings.html",
+        "description": "Well-planned meetings are an essential communication tool for any organization. Meetings in the workplace and in volunteer and community groups regularly bring people together to share information, develop strategies, work toward common goals and celebrate successes.",
+        "category": "Learning"
+      },
+      {
+        "id": "16",
+        "title": "Guideline on Making Information Technology Usable by All",
+        "url": "https://www.tbs-sct.gc.ca/pol/doc-eng.aspx?id=32620",
+        "description": "This guideline supports the Government of Canada’s direction to ensure that departments, agencies and organizations consider accessibility in the acquisition or development of information technology (IT) solutions and equipment to make IT usable by all.",
+        "category": "Policy"
+      },
+      {
+        "id": "17",
+        "title": "EU EN 301 549 (Managing accessibility in the public procurement of ICT)",
+        "url": "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/02.01.02_60/en_301549v020102p.pdf",
+        "description": "Accessibility requirements suitable for public procurement of ICT products and services in Europe.",
+        "category": "Policy"
+      },
+      {
+        "id": "18",
+        "title": "General accessibility services, tools and resources listing",
+        "titleSuffix": " (Internal link)",
+        "url": "https://intranet.canada.ca/wg-tg/gc-cg/accessible-communications-accessibles/str-sor-eng.asp",
+        "description": "Learn about the services, tools and resources for making communications products and activities accessible.",
+        "category": "Listing"
+      },
+      {
+        "id": "19",
+        "title": "Making communications accessible in the Government of Canada",
+        "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/government-communications/making-communications-accessible.html",
+        "description": "Accessibility is about respecting differences and removing barriers so that everyone can participate.",
+        "category": "Development"
+      },
+      {
+        "id": "20",
+        "title": "M365 accessibility",
+        "url": "https://wiki.gccollab.ca/M365/Home/Accessibility",
+        "description": "List of resources and learning material on M365 accessibility.",
+        "category": "Learning"
+      },
+      {
+        "id": "21",
+        "title": "Accessibility Portal",
+        "url": "https://www.a11yportal.com/",
+        "description": "Our believe is that digital equality is a human right for websites, mobile applications, and digital content. But it doesn’t stop there. We need to do it for quality, innovation, compliance, relations, user experience and much much more.",
+        "category": "Learning"
+      },
+      {
+        "id": "22",
+        "title": "Short note on aria-label, aria-labelledby, and aria-describedby",
+        "url": "https://developer.paciellogroup.com/blog/2017/07/short-note-on-aria-label-aria-labelledby-and-aria-describedby/",
+        "description": "Be careful when you use the aria-label, aria-labelledby, and aria-describedby attributes, because they do not work consistently with all HTML elements.",
+        "category": "Development"
+      },
+      {
+        "id": "23",
+        "title": "YouTube: Apple: Accessibility",
+        "url": "https://www.youtube.com/playlist?list=PLIl2EzNYri0cLtSlZowttih25VnSvWITu",
+        "description": "From using your iPhone without seeing the screen, to adapting gestures to your physical needs, discover how the accessibility features built into your Apple devices can help you do more.",
+        "category": "Learning"
+      },
+      {
+        "id": "24",
+        "title": "Screen reader considerations when choosing between Google at IU My Drive and Microsoft OneDrive at IU",
+        "url": "https://kb.iu.edu/d/bgdz",
+        "description": "The choice between Google at IU My Drive and Microsoft OneDrive at IU isn't simple when considering screen reader accessibility. There are pros and cons to both, which can differ depending on the screen reader and browser combination used.",
+        "category": "Learning"
+      },
+      {
+        "id": "25",
+        "title": "The web, design, and accessibility – tempertemper",
+        "url": "https://www.tempertemper.net/",
+        "description": "I’m Martin, a user interface and interaction designer, lover of HTML and CSS, and co-founder of Frontend NE. Here’s a wee bit more about me and what I’m up to.",
+        "category": "Learning"
+      },
+      {
+        "id": "26",
+        "title": "Web Content Accessibility Guide",
+        "url": "https://guia-wcag.com/en/",
+        "description": "The fundamental basis for you to have truly inclusive and accessible digital products.",
+        "category": "Learning"
+      },
+      {
+        "id": "27",
+        "title": "Accessibility Maze: a fun game to learn about web accessibility",
+        "url": "https://de.ryerson.ca/wa/maze.html",
+        "description": "Ryerson University created the Accessibility Maze, a fun game, to help people new to web accessibility practise and learn more on barriers and challenges that people with disabilities usually experience when navigating the Web. The game provides quick lessons on how to avoid those barriers or correct them.",
+        "category": "Learning"
+      },
+      {
+        "id": "28",
+        "title": "Web Accessibility Assessment Methodology (Level AA)",
+        "url": "https://wet-boew.github.io/v4.0-ci/demos/wamethod/wamethod-AA-en.html",
+        "description": "Assist with measuring conformance to the Web Content Accessibility Guidelines (WCAG) 2.1 Level A and Level AA Success Criteria",
+        "category": "Development"
+      },
+      {
+        "id": "29",
+        "title": "Digital Accessibility Toolkit",
+        "url": "https://a11y.canada.ca/en/",
+        "description": "Digital accessibility resources for public servants, by public servants.",
+        "category": "Learning"
+      },
+      {
+        "id": "30",
+        "title": "Accessibility Courses",
+        "url": "https://github.com/accessibility/a11y-courses",
+        "description": "Courses, webinars, educational videos, and more, offered in web accessibility.",
+        "category": "Learning"
+      },
+      {
+        "id": "31",
+        "title": "Accessibility Support",
+        "url": "https://a11ysupport.io/",
+        "description": "Check if your code will work with assistive technologies.",
+        "category": "Development"
+      }
+    ]
+  },
+  "fr": {
+    "caption": "Liens utiles",
+    "columns": [
+      {
+        "field": "title",
+        "header": "Titre",
+        "slotted": true,
+        "hrefField": "url",
+        "sort": true
+      },
+      {
+        "field": "description",
+        "header": "Description",
+        "sort": true
+      },
+      {
+        "field": "category",
+        "header": "Catégorie",
+        "sort": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "0",
+        "title": "Partie d'un tout",
+        "url": "https://incl.ca/fr/archives-2/",
+        "description": "Nicolas Steenhout rédige au sujet de l’accessibilité.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "1",
+        "title": "Quels outils de vidéoconférence sont les plus accessibles?",
+        "url": "https://www.smashingmagazine.com/2020/06/accessible-video-conferencing-tools/",
+        "description": "Dans cet article, Claudio Luis Vera explique ce qu’il faut garder à l’esprit lors du choix d’un outil de vidéoconférence pour que tous les membres de votre équipe puissent en profiter — notamment ceux avec des handicaps.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "2",
+        "title": "Solution de gabarits à déploiement centralisé (SGDC) (en anglais seulement)",
+        "url": "https://blog.timroesner.com/accessibility-best-practices",
+        "description": "L’accessibilité est une pierre angulaire importante du développement iOS. Elle permet à tous d’utiliser vos applications, peu importe leurs handicaps. Heureusement, UIKit offre plusieurs API, qui permettent aux développeurs d’offrir un soutien aux technologies des systèmes au sein de leurs applications.",
+        "category": "Développement"
+      },
+      {
+        "id": "3",
+        "title": "Solution de gabarits à déploiement centralisé (SGDC)",
+        "url": "https://cenw-wscoe.github.io/sgdc-cdts/docs/index-fr.html",
+        "description": "L’objectif de la SGDC consiste essentiellement à fournir la couche de présentation du thème de Canada.ca ou du thème d’Intranet.canada.ca aux actifs Web.",
+        "category": "Développement"
+      },
+      {
+        "id": "4",
+        "title": "Boîte à outils de l’expérience Web",
+        "url": "https://wet-boew.github.io/v4.0-ci/index-fr.html",
+        "description": "Cette plateforme frontale primée permet de créer des sites Web qui sont accessibles, faciles d’emploi, interopérables, adaptés aux appareils mobiles et multilingues.",
+        "category": "Développement"
+      },
+      {
+        "id": "5",
+        "title": "Guide de style du contenu de Canada.ca",
+        "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/communications-gouvernementales/guide-redaction-contenu-canada.html",
+        "description": "Ce sont les règles à suivre pour créer du contenu Web qui peut être facilement trouvé, compris et utilisé. Elles reposent sur des principes et des techniques de rédaction qui permettent de rendre le contenu Web clair et adapté aux besoins de tous.",
+        "category": "Développement"
+      },
+      {
+        "id": "6",
+        "title": "Spécifications sur le contenu et l’architecture de l’information du site Canada.ca",
+        "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/communications-gouvernementales/specifications-contenu-architecture-information-canada.html",
+        "description": "Le système de conception de Canada.ca fournit des modèles mis à l’essai par l’utilisateur, des patrons et des principes de conception. Le système permet aux concepteurs et aux développeurs de créer une expérience en ligne plus conviviale, plus cohérente et plus digne de confiance pour les personnes qui accèdent aux services numériques du gouvernement du Canada.",
+        "category": "Développement"
+      },
+      {
+        "id": "7",
+        "title": "Guide de style A11Y (en anglais seulement)",
+        "url": "https://a11y-style-guide.com/style-guide/",
+        "description": "Cette application est un guide de style vivant ou une bibliothèque de modèles, générée à partir de styles documentés KSS… avec une touche d’accessibilité.",
+        "category": "Guide de style"
+      },
+      {
+        "id": "8",
+        "title": "Demander des dates aux utilisateurs (en anglais seulement)",
+        "url": "https://design-system.service.gov.uk/patterns/dates/",
+        "description": "Suivez ce modèle chaque fois que vous avez besoin que les utilisateurs fournissent ou sélectionnent une date dans le cadre de votre service.",
+        "category": "Développement"
+      },
+      {
+        "id": "9",
+        "title": "Accessibilité des sites Web de Canada.ca (CSPS - T716)",
+        "url": "https://t716.bitbucket.io/index-fr.html",
+        "description": "Ce cours décrit les normes et les lignes directrices fédérales en matière d’accessibilité des sites Web, en mettant l’accent sur les exigences, les rôles et les responsabilités touchant la conformité à la norme. Les participants apprendront à évaluer et à appliquer WCAG 2.0 de manière cohérente dans les pages Web de Canada.ca dans le cadre de l’Initiative de renouvellement du Web.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "10",
+        "title": "18F Accessibility Guide (en anglais seulement)",
+        "url": "https://accessibility.18f.gov/",
+        "description": "Guide d’accessibilité élaboré par le gouvernement des États-Unis d’Amérique.",
+        "category": "Développement"
+      },
+      {
+        "id": "11",
+        "title": "Fiches nutritionnelles pour les composantes accessibles (en anglais seulement)",
+        "url": "https://davatron5000.github.io/a11y-nutrition-cards/",
+        "description": "Les fiches nutritionnelles A11Y est une tentative de digérer et de simplifier les attentes en matière d’accessibilité lorsqu’il s’agit de la création de composantes.",
+        "category": "Développement"
+      },
+      {
+        "id": "12",
+        "title": "Le projet A11Y (en anglais seulement)",
+        "url": "https://www.a11yproject.com/",
+        "description": "Le projet A11Y est un effort communautaire visant à faciliter l’accessibilité numérique.",
+        "category": "Guide de style"
+      },
+      {
+        "id": "13",
+        "title": "Manuel de l’accessibilité du Service numérique canadien",
+        "url": "https://numerique.canada.ca/a11y/",
+        "description": "Le Service numérique canadien s’engage à mettre en place des services accessibles et inclusifs. La mise en place de services accessibles signifie de répondre aux besoins du plus grand nombre de personnes possible.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "14",
+        "title": "International Association of Accessibility Professionals (en anglais seulement)",
+        "url": "https://www.accessibilityassociation.org/",
+        "description": "Les professionnels de l’accessibilité du monde entier se réunissent pour définir, promouvoir et améliorer la profession de l’accessibilité par le biais du réseautage, de l’éducation et de la certification.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "15",
+        "title": "Guide pour l’organisation de réunions inclusives",
+        "url": "https://www.canada.ca/fr/emploi-developpement-social/programmes/invalidite/cra/reunions-inclusives.html",
+        "description": "Les réunions bien planifiées sont un outil de communication essentiel pour toute organisation. Les réunions en milieu de travail et dans les groupes de bénévoles et les groupes communautaires rassemblent régulièrement des personnes pour partager des informations, élaborer des stratégies, travailler vers des objectifs communs et célébrer les réussites.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "16",
+        "title": "Directive visant à rendre les technologies de l’information utilisables par tous",
+        "url": "https://www.tbs-sct.gc.ca/pol/doc-fra.aspx?id=32620",
+        "description": "Cette ligne directrice soutient la direction du gouvernement du Canada pour s’assurer que les ministères, les agences et les organisations prennent en compte l’accessibilité lors de l’acquisition ou du développement d’équipement et de solutions de la technologie de l’information (TI) pour rendre la TI utilisable par tous.",
+        "category": "Politique"
+      },
+      {
+        "id": "17",
+        "title": "EU EN 301 549 (Gestion de l’accessibilité dans les marchés publics des TIC) (en anglais seulement)",
+        "url": "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/02.01.02_60/en_301549v020102p.pdf",
+        "description": "Les exigences en matière d’accessibilité qui conviennent à l’approvisionnement, par les organismes publics, de produits et services de technologies de l’information et des communications (TIC) en Europe.",
+        "category": "Politique"
+      },
+      {
+        "id": "18",
+        "title": "Liste des ressources, outils et services d’accessibilité générale",
+        "titleSuffix": " (Lien interne)",
+        "url": "https://intranet.canada.ca/wg-tg/gc-cg/accessible-communications-accessibles/str-sor-fra.asp",
+        "description": "Découvrez les services, les outils et les ressources qui permettent de créer des produits de communication et des activités accessibles.",
+        "category": "Liste"
+      },
+      {
+        "id": "19",
+        "title": "Rendre les communications accessibles au sein du gouvernement du Canada",
+        "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/communications-gouvernementales/assurer-accessibilite-communications.html",
+        "description": "L’accessibilité consiste à respecter les différences et à supprimer les obstacles afin que chacun puisse participer.",
+        "category": "Développement"
+      },
+      {
+        "id": "20",
+        "title": "Accessibilité de M365 (en anglais seulement)",
+        "url": "https://wiki.gccollab.ca/M365/Home/Accessibility",
+        "description": "Liste des ressources et du matériel d’apprentissage sur l’accessibilité de Microsoft 365 (M365).",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "21",
+        "title": "Portail de l’accessibilité (en anglais seulement)",
+        "url": "https://www.a11yportal.com/",
+        "description": "Nous pensons que l’égalité numérique est un droit de l’homme pour les sites Web, les applications mobiles et le contenu numérique. Toutefois, cela ne s’arrête pas là. Nous devons faire cela pour la qualité, l’innovation, la conformité, les relations, l’expérience utilisateur et plus encore.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "22",
+        "title": "Brève remarque sur aria-label, aria-labelledby et aria-describedby (en anglais seulement)",
+        "url": "https://www.tpgi.com/short-note-on-aria-label-aria-labelledby-and-aria-describedby/",
+        "description": "Faites attention lorsque vous utilisez les caractéristiques aria-label, aria-labelledby et aria-describedby, parce qu’ils ne fonctionnent pas de manière cohérente avec tous les éléments HTML.",
+        "category": "Développement"
+      },
+      {
+        "id": "23",
+        "title": "YouTube : Apple : Accessibilité (en anglais seulement)",
+        "url": "https://www.youtube.com/playlist?list=PLIl2EzNYri0cLtSlZowttih25VnSvWITu",
+        "description": "De l’utilisation de votre iPhone sans voir l’écran, à l’adaptation des gestes à vos besoins physiques, découvrez comment les fonctionnalités d’accessibilité intégrées à vos appareils Apple peuvent vous aider à en faire plus.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "24",
+        "title": "Considérations relatives aux lecteurs d’écran lors du choix entre Google à IU My Drive et Microsoft OneDrive à IU (en anglais seulement)",
+        "url": "https://kb.iu.edu/d/bgdz",
+        "description": "Le choix entre Google à IU My Drive et Microsoft OneDrive à IU n’est pas simple lorsqu’on considère l’accessibilité relative aux lecteurs d’écran. Les deux présentent des avantages et des inconvénients, qui peuvent varier en fonction de la combinaison du lecteur d’écran et du navigateur utilisé.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "25",
+        "title": "Le Web, la conception et l’accessibilité (en anglais seulement)",
+        "url": "https://www.tempertemper.net/",
+        "description": "Je suis Martin, un concepteur d’interface utilisateur et d’interaction, amateur de HTML et de CSS, et cofondateur de Frontend NE. Voici un peu plus d’informations à mon sujet et sur ce que je fais.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "26",
+        "title": "Guide d'accessibilité du contenu Web (en anglais seulement)",
+        "url": "https://guia-wcag.com/en/",
+        "description": "La base fondamentale qui vous permettra de disposer de produits numériques réellement inclusifs et accessibles.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "27",
+        "title": "Accessibility Maze : un jeu amusant pour en savoir plus sur l'accessibilité Web (en anglais seulement)",
+        "url": "https://de.ryerson.ca/wa/maze.html",
+        "description": "L'Université Ryerson a créé Accessibility Maze, un jeu amusant, pour aider les personnes débutantes en accessibilité Web à s’exercer et apprendre davantage sur les obstacles et les défis auxquels les personnes ayant un handicap sont généralement confrontées lorsqu'elles naviguent dans Internet. Le jeu fournit des leçons rapides sur la façon d'éviter ces obstacles ou de les corriger.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "28",
+        "title": "Méthodologie d’évaluation sur l’accessibilité des sites Web (niveau AA)",
+        "url": "https://wet-boew.github.io/v4.0-ci/demos/wamethod/wamethod-AA-fr.html",
+        "description": "Aider à mesurer les critères de succès de niveau A et AA des Règles pour l’accessibilité des contenus Web (WCAG) 2.1 (anglais seulement).",
+        "category": "Développement"
+      },
+      {
+        "id": "29",
+        "title": "Ressources d'accessibilité numérique pour les fonctionnaires",
+        "url": "https://a11y.canada.ca/fr/",
+        "description": "Ressources d'accessibilité numérique pour les fonctionnaires, par les fonctionnaires.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "30",
+        "title": "Cours d'accessibilité",
+        "url": "https://github.com/accessibility/a11y-courses",
+        "description": "Cours, webinaires, vidéos éducatives, et plus encore, proposés en accessibilité web.",
+        "category": "Apprentissage"
+      },
+      {
+        "id": "31",
+        "title": "Soutien d'accessibilité (en anglais seulement)",
+        "url": "https://a11ysupport.io/",
+        "description": "Vérifier si votre code fonctionnera avec les technologies d'assistance.",
+        "category": "Développement"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{% set currentUrl = page.url | replace("/", "") %}
+{% if currentUrl != locale %}
+<gcds-breadcrumbs slot="breadcrumb" lang="{{ locale }}">
+  <gcds-breadcrumbs-item href="{{ pathPrefix }}/{{ locale }}/">
+    {{ settings[locale].metaTitle }}
+  </gcds-breadcrumbs-item>
+  {% if (not tags or tags[0] != "main") and not (page.url and page.url.startsWith('/' + locale + '/roles/') and page.url != '/' + locale + '/roles/') %}
+  {% if subject %}
+  {% for breadcrumb in subject %}
+  {% set breadcrumbLabel = tagList.tags[locale][breadcrumb] or tagList.subjects[locale][breadcrumb] %}
+  {% if breadcrumbLabel %}
+  <gcds-breadcrumbs-item href="{{ pathPrefix }}/{{ locale }}/{{ breadcrumbLabel | stripTagsSlugify }}">
+    {{ breadcrumbLabel }}
+  </gcds-breadcrumbs-item>
+  {% endif %}
+  {% endfor %}
+  {% endif %}
+  {% if tags %}
+  {% for breadcrumb in tags %}
+  {% set breadcrumbLabel = tagList.tags[locale][breadcrumb] or tagList.subjects[locale][breadcrumb] %}
+  {% if breadcrumb != "updatesMain" and breadcrumbLabel %}
+  <gcds-breadcrumbs-item href="{{ pathPrefix }}/{{ locale }}/{{ breadcrumbLabel | stripTagsSlugify }}">
+    {{ breadcrumbLabel }}
+  </gcds-breadcrumbs-item>
+  {% endif %}
+  {% endfor %}
+  {% endif %}
+  {% endif %}
+  {% if breadcrumbs %}
+  {% for breadcrumb in breadcrumbs %}
+  {% if breadcrumb.url != page.url %}
+  <gcds-breadcrumbs-item href="{{ pathPrefix }}{{ breadcrumb.url }}">
+    {{ breadcrumb.title }}
+  </gcds-breadcrumbs-item>
+  {% endif %}
+  {% endfor %}
+  {% endif %}
+</gcds-breadcrumbs>
+
+{% include "partials/pe-breadcrumbs.njk" %}
+{% endif %}

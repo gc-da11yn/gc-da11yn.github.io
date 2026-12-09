@@ -12,10 +12,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 
 - <a href="{{ pathPrefix }}/docs/posters/RevuesDecran-fr_2023.pdf" download>Concevoir pour les utilisateurs de revues d’écran (<abbr lang="en" title="Portable Document Format">PDF</abbr>, 53 <abbr title="kilo-octet">ko</abbr>)</a>
 
-<div class="row">
-<div class="col-md-6">
+<div class="gcds-do-dont-grid">
+<section>
 
-## <span class="fas fa-thumbs-up mrgn-rght-md" aria-hidden="true"></span> À faire
+## <gcds-icon name="checkmark-circle" size="h2" aria-hidden="true"></gcds-icon> À faire
 
 - Décrire les images et fournir des transcriptions pour les vidéos
 - Établir une mise en page linéaire et logique
@@ -23,10 +23,10 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Concevoir pour les utilisateurs qui naviguent en utilisant le clavier seulement
 - Rédiger des liens et des titres descriptifs
 
-</div>
-<div class="col-md-6">
+</section>
+<section>
 
-## <span class="fas fa-thumbs-down mrgn-rght-md" aria-hidden="true"></span> Chose à ne pas faire
+## <gcds-icon name="close" size="h2" aria-hidden="true"></gcds-icon> Chose à ne pas faire
 
 - Afficher l’information que dans une image ou une vidéo
 - Répartir le contenu sur toute la page
@@ -34,5 +34,5 @@ Affiches imprimables en format (<abbr lang="en" title="Portable Document Format"
 - Forcer l’utilisation de la souris ou de l’écran
 - Rédiger des liens et des titres sans valeur ajoutée
 
-</div>
+</section>
 </div>

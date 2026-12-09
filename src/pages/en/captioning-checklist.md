@@ -1,5 +1,6 @@
 ---
 title: Captioning Checklist
+layout: layouts/gcds-base.njk
 description: Making sure you did not forget anything with your captions.
 subject:
   - howTos

@@ -1,32 +1,15 @@
 ---
 title: Accessibility Fundamentals
 description: Discover the principles behind accessible digital products and services. These principles remove barriers for people living with disabilities and ensures ease of use for all.
+layout: layouts/gcds-base.njk
 toggle: principes-de-base-de-laccessibilite
 tags:
   - main
 ---
 
-{% if collections.accessibilityFundamentals === undefined %}
+<!-- cspell:ignore laccessibilite -->
 
-	{% include "partials/alert-landingpages.njk" %}
-
-{% else %}
-
-<div class="row wb-eqht mrgn-tp-lg gc-drmt">
-	{% for item in collections.accessibilityFundamentals | sort(false, false, 'data.title') | localeMatch(locale) %}
-		{% if not item.data.tags or item.data.tags.length === 0 %}
-	<div class="col-md-6">
-		<h2><a{% if item.data.redirect %} rel="external"{% endif %} href="{% if item.data.redirect %}{{ item.data.redirect }}{% else %}{{ pathPrefix }}{{ item.url }} {% endif %}"{% if item.data.oneLanguage %} hreflang="{{ landingPage[locale].otherLang }}"{% endif %}>{% if item.data.internal === true %}<span class="fas fa-external-link-square-alt mrgn-lft-sm mrgn-rght-sm" aria-hidden="true"></span><span class="wb-inv"> {{ alerts[locale].hiddenTextLink }}</span>{% endif %}{{ item.data.title | safe }}{% if item.data.oneLanguage %}<small> {{ landingPage[locale].otherLangOnly }}</small>{% endif %}</a></h2>
-		<p>
-			{% if item.data.description %}
-			{{ item.data.description | safe }}
-			{% else %}
-			{{ landingPage[locale].descriptionNoneText }}
-			{% endif %}
-		</p>
-	</div>
-		{% endif %}
-	{% endfor %}
-</div>
-
+{% if collections.accessibilityFundamentals !== undefined %}
+	{% set gcdsLandingItems = collections.accessibilityFundamentals | sort(false, false, 'data.title') | localeMatch(locale) %}
 {% endif %}
+{% include "partials/gcds-landing-links.njk" %}
